@@ -22,7 +22,7 @@
 
 /* 顶部任务指引与时间 + 3D 罗盘 */
 .fps-hud-top{position:absolute;top:14px;left:16px;right:16px;z-index:16;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:14px}
-.fps-obj{background:rgba(8,10,14,.82);border:1px solid rgba(229,188,91,.42);border-left:4px solid #d9a134;border-radius:8px;padding:10px 14px;max-width:440px;backdrop-filter:blur(6px)}
+.fps-obj{background:rgba(8,10,14,.82);border:1px solid rgba(229,188,91,.42);border-left:4px solid #d9a134;border-radius:8px;padding:9px 12px;max-width:320px;backdrop-filter:blur(6px)}
 .fps-obj .act{font-size:11px;color:#e5bc5b;letter-spacing:2px;margin-bottom:3px;font-weight:700}
 .fps-obj .goal{font-size:14px;color:#fff4dc;font-weight:700;line-height:1.45}
 .fps-obj .sub{font-size:12px;color:#9da8b8;margin-top:3px}
@@ -43,7 +43,7 @@
 .fps-btn:hover{background:rgba(52,38,16,.95)}
 
 /* Boss 专属血条与感化条（仅 Boss/追逐时显现） */
-.fps-bossbar{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:17;width:min(54vw,520px);background:rgba(14,8,10,.88);border:1px solid rgba(220,56,56,.62);border-radius:10px;padding:9px 14px;display:none;pointer-events:none;backdrop-filter:blur(6px)}
+.fps-bossbar{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:17;width:min(36vw,410px);background:rgba(14,8,10,.88);border:1px solid rgba(220,56,56,.62);border-radius:10px;padding:9px 14px;display:none;pointer-events:none;backdrop-filter:blur(6px)}
 .fps-bossbar.show{display:block}
 .fps-bossbar.soft{border-color:#5ef0b5}
 .fps-bossbar .bn{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#ffcf99;margin-bottom:6px}
@@ -85,13 +85,13 @@
 .fps-vrow .fl.st{background:linear-gradient(90deg,#c99422,#ffe07d)}
 
 .fps-skills{display:flex;gap:7px;pointer-events:auto;flex-wrap:wrap}
-.fps-sk{position:relative;background:rgba(18,14,10,.88);border:1px solid rgba(217,168,58,.5);color:#ffe9ad;border-radius:8px;padding:7px 11px;min-width:96px;text-align:left;cursor:pointer;font-size:12px}
+.fps-sk{position:relative;background:rgba(16,13,9,.9);border:1px solid rgba(217,168,58,.48);color:#ffe9ad;border-radius:8px;padding:7px 10px;min-width:112px;text-align:left;cursor:pointer;font-size:12px}
 .fps-sk:hover{border-color:#fff0a8;background:rgba(52,38,14,.92)}
 .fps-sk.cd{opacity:.42}
 .fps-sk.glow{border-color:#68f2b2;background:rgba(16,66,44,.92);box-shadow:0 0 18px rgba(104,242,178,.7);animation:mercyPulse 1s infinite alternate}
-.fps-sk kbd{position:absolute;right:6px;top:5px;font-size:10px;background:rgba(255,218,102,.2);padding:1px 5px;border-radius:3px;color:#ffd86b}
-.fps-sk b{display:block;font-size:12.5px}
-.fps-sk small{display:block;font-size:10.5px;color:#cbb98f;margin-top:1px}
+.fps-sk kbd{display:inline-block;float:right;margin-left:6px;font-size:10px;background:rgba(255,218,102,.22);padding:1px 5px;border-radius:3px;color:#ffd86b;font-weight:700}
+.fps-sk b{display:block;font-size:12px;line-height:1.35}
+.fps-sk small{display:block;font-size:10px;color:#cbb98f;margin-top:2px;clear:both}
 
 /* 锁定鼠标/暂停/操作说明浮层 */
 .fps-overlay{position:absolute;inset:0;z-index:35;background:rgba(5,6,10,.84);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:18px}
@@ -104,3 +104,32 @@
 
 /* 平面罗盘小地图（Tab 手记内） */
 .fps-minimap{display:block;margin:10px auto;border:1px solid rgba(229,188,91,.45);border-radius:8px;background:#080b10}
+
+/* 写实第一人称道士双手持剑/三清铜铃（彻底取代方块武器） */
+.fp-hands{position:absolute;inset:0;pointer-events:none;z-index:11;overflow:hidden}
+.fp-hand-r{position:absolute;right:-36px;bottom:-38px;width:min(40vw,470px);transform-origin:85% 92%;filter:drop-shadow(0 18px 28px rgba(0,0,0,.85)) brightness(.86) contrast(1.06);transition:filter .15s;will-change:transform}
+.fp-hand-r.charge{filter:drop-shadow(0 0 28px rgba(255,120,40,.95)) brightness(1.18) contrast(1.12)}
+.fp-hand-l{position:absolute;left:-32px;bottom:-46px;width:min(33vw,385px);transform-origin:18% 92%;filter:drop-shadow(0 18px 28px rgba(0,0,0,.85)) brightness(.86) contrast(1.06);transition:filter .15s;will-change:transform}
+.fp-hand-l.glow{filter:drop-shadow(0 0 32px rgba(255,214,92,.95)) brightness(1.22)}
+
+/* B线：2.5D 电影视差过场 CG（纸嫁衣/港诡实录级镜头演出） */
+.fps-cutscene{position:absolute;inset:0;z-index:45;background:#030407;display:none;overflow:hidden}
+.fps-cutscene.open{display:block;animation:fadeIn .45s ease}
+.fps-cs-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transition:transform .16s ease-out;filter:contrast(1.08) brightness(.88)}
+.fps-cs-bar-t,.fps-cs-bar-b{position:absolute;left:0;right:0;height:54px;background:#000;z-index:2}
+.fps-cs-bar-t{top:0}.fps-cs-bar-b{bottom:0}
+.fps-cs-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 28%,transparent 56%,rgba(0,0,0,.92) 92%);z-index:1}
+.fps-cs-box{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);z-index:4;width:min(90vw,820px);text-align:center}
+.fps-cs-kicker{font-family:"SimSun","Songti SC",serif;font-size:13px;letter-spacing:5px;color:#e5bc5b;margin-bottom:8px;text-shadow:0 2px 10px #000}
+.fps-cs-text{font-family:"SimSun","Songti SC",serif;font-size:clamp(16px,2.1vw,21px);line-height:1.85;color:#fff6e5;text-shadow:0 2px 14px #000;margin-bottom:16px;white-space:pre-line}
+.fps-cs-actions{display:flex;gap:12px;justify-content:center}
+
+/* Boss 登场中式书法特写惊吓卡（1.45秒高燃切入战斗） */
+.fps-boss-intro{position:absolute;inset:0;z-index:46;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(125,8,16,.88),rgba(6,3,5,.96));pointer-events:none;overflow:hidden}
+.fps-boss-intro.on{display:flex;animation:bossIntroFade 1.5s ease forwards}
+.fps-boss-intro img{height:82vh;max-width:70vw;object-fit:contain;filter:drop-shadow(0 0 42px rgba(255,26,34,.75)) contrast(1.12);animation:bossZoom 1.5s cubic-bezier(.16,.88,.24,1) forwards}
+.fps-boss-intro .calli{position:absolute;right:12%;top:18%;writing-mode:vertical-rl;font-family:"SimSun","STKaiti","KaiTi",serif;font-size:clamp(30px,4.5vw,54px);font-weight:900;color:#fff2d6;letter-spacing:8px;text-shadow:0 0 28px #c41218,0 4px 16px #000;border-right:3px solid #d93829;padding-right:14px}
+.fps-boss-intro .calli small{display:block;font-size:16px;letter-spacing:4px;color:#ffd578;margin-left:10px}
+@keyframes bossZoom{0%{transform:scale(.72) translateY(35px);opacity:0}18%{transform:scale(1.04) translateY(0);opacity:1}85%{transform:scale(1.12) translateY(-6px);opacity:1}100%{transform:scale(1.22);opacity:0}}
+@keyframes bossIntroFade{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
+

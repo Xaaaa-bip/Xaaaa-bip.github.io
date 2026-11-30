@@ -50,12 +50,26 @@ window.FPS_HORROR = (() => {
     root.id = 'fpsRoot';
     root.innerHTML = `
       <div id='fpsCanvasWrap'></div>
+      <div class='fp-hands' id='fpHands'>
+        <img class='fp-hand-l' id='fpBellImg' src='assets/fp_bell.png' alt=''>
+        <img class='fp-hand-r' id='fpSwordImg' src='assets/fp_sword.png' alt=''>
+      </div>
       <div class='fps-vhs'></div>
       <div class='fps-vig' id='fpsVig'></div>
       <div class='fps-blood' id='fpsBlood'></div>
       <div class='fps-shield' id='fpsShield'></div>
       <div class='fps-flash' id='fpsFlash'></div>
       <div class='fps-jump' id='fpsJump'><img src='assets/face_jumpscare.jpg'></div>
+      <div class='fps-boss-intro' id='fpsBossIntro'><img id='fbiImg' src=''><div class='calli' id='fbiTxt'></div></div>
+      <div class='fps-cutscene' id='fpsCutscene'>
+        <img class='fps-cs-bg' id='fcsBg' src='assets/cg_gate_rain.jpg'>
+        <div class='fps-cs-grad'></div><div class='fps-cs-bar-t'></div><div class='fps-cs-bar-b'></div>
+        <div class='fps-cs-box'>
+          <div class='fps-cs-kicker' id='fcsKicker'></div>
+          <div class='fps-cs-text' id='fcsText'></div>
+          <div class='fps-cs-actions'><button class='btn tao' id='fcsNext' style='padding:9px 24px'>继续 ›</button><button class='fps-btn' id='fcsSkip'>跳过过场</button></div>
+        </div>
+      </div>
       <div id='fpsPopLayer' style='position:absolute;inset:0;pointer-events:none;z-index:22'></div>
 
       <div class='fps-hud-top'>
@@ -197,10 +211,50 @@ window.FPS_HORROR = (() => {
     }
   }
 
-  /* ---------- 创建 3D 立体关节人形 Boss / 怪物 ---------- */
+  /* ---------- B线：2.5D 视差电影过场 & Boss 书法惊吓登场卡 ---------- */
+  function playCutscene(slides, onDone) {
+    const cs = $('#fpsCutscene'), bg = $('#fcsBg'), kick = $('#fcsKicker'), txt = $('#fcsText');
+    if (!cs || !slides || !slides.length) { onDone && onDone(); return; }
+    paused = true; releasePointer();
+    let idx = 0;
+    cs.classList.add('open');
+    const onMove = e => {
+      const rx = (e.clientX / innerWidth - .5) * -28, ry = (e.clientY / innerHeight - .5) * -18;
+      bg.style.transform = `translate(${rx}px,${ry}px) scale(1.06)`;
+    };
+    window.addEventListener('mousemove', onMove);
+    const finish = () => {
+      window.removeEventListener('mousemove', onMove);
+      cs.classList.remove('open');
+      onDone && onDone();
+    };
+    const showSlide = () => {
+      const s = slides[idx];
+      bg.src = 'assets/' + s.img;
+      kick.textContent = s.kicker || '';
+      txt.textContent = s.text || '';
+      $('#fcsNext').textContent = idx + 1 >= slides.length ? (s.btn || '踏入实景 ›') : '继续 ›';
+      if (s.sfx && window.SFX && SFX[s.sfx]) SFX[s.sfx]();
+    };
+    $('#fcsNext').onclick = () => { idx++; if (idx >= slides.length) finish(); else showSlide(); };
+    $('#fcsSkip').onclick = finish;
+    showSlide();
+  }
+
+  function showBossIntro(imgName, title, subtitle) {
+    const box = $('#fpsBossIntro'), im = $('#fbiImg'), tx = $('#fbiTxt');
+    if (!box) return;
+    im.src = 'assets/' + imgName;
+    tx.innerHTML = `${esc(title)}<small>${esc(subtitle)}</small>`;
+    box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
+    if (window.SFX) SFX.scareSting();
+    setTimeout(() => box && box.classList.remove('on'), 1550);
+  }
+
+  /* ---------- 创建高写实 3D 动态受光 Boss / 怪物 ---------- */
   function createHumanoidGhost(cfg) {
-    const rig = world.createHumanoidRig(cfg.rigType, world.tex);
-    const aura = new THREE.PointLight(cfg.lightColor || 0xcc1818, cfg.lightInt || 1.6, 8.5);
+    const rig = world.createPhotorealGhost(cfg.rigType, world.tex);
+    const aura = new THREE.PointLight(cfg.lightColor || 0xcc1818, cfg.lightInt || 1.8, 9.5);
     aura.position.y = 1.6;
     rig.root.add(aura);
     rig.root.position.set(cfg.x, 0, cfg.z);
@@ -211,7 +265,7 @@ window.FPS_HORROR = (() => {
       hp: cfg.maxHp, maxHp: cfg.maxHp, redeem: cfg.initRedeem || 0,
       stunUntil: 0, atkCd: 1.8, orbCd: 2.8, aoeCd: 5.5, summonCd: 8.5,
       lungeState: 0, lungeTimer: 0, lungeDir: new THREE.Vector3(),
-      stepTimer: 0, groanTimer: 2.2, walkPhase: Math.random() * 6,
+      stepTimer: 0, groanTimer: 2.2, walkPhase: Math.random() * 6, hitFlash: 0,
       active: cfg.active !== false, dead: false, softened: false,
       homeX: cfg.x, homeZ: cfg.z, speed: cfg.speed || 2.8
     }, cfg);
@@ -248,27 +302,32 @@ window.FPS_HORROR = (() => {
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.setSize(innerWidth, innerHeight);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.12;
     wrap.appendChild(renderer.domElement);
 
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0x05080d);
-    scene.fog = new THREE.FogExp2(0x05080d, .088);
+    scene.fog = new THREE.FogExp2(0x05080d, .085);
 
     camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, .1, 68);
     scene.add(camera);
 
-    ambientLight = new THREE.AmbientLight(0x18222e, .44); scene.add(ambientLight);
-    hemiLight = new THREE.HemisphereLight(0x283a4d, 0x0a0b10, .28); scene.add(hemiLight);
+    ambientLight = new THREE.AmbientLight(0x121922, .28); scene.add(ambientLight);
+    hemiLight = new THREE.HemisphereLight(0x203042, 0x06070a, .20); scene.add(hemiLight);
 
-    flashlight = new THREE.SpotLight(0xfff1d6, 3.4, 24, Math.PI / 4.2, .45, 1.3);
+    flashlight = new THREE.SpotLight(0xfff1d6, 3.8, 25, Math.PI / 4.2, .45, 1.25);
     flashlight.position.set(.18, -.12, .05);
+    flashlight.castShadow = true;
+    flashlight.shadow.mapSize.width = 512; flashlight.shadow.mapSize.height = 512;
     flashTarget = new THREE.Object3D(); flashTarget.position.set(0, -.05, -6);
     camera.add(flashlight); camera.add(flashTarget); flashlight.target = flashTarget;
 
     world = window.FPS_WORLD.buildWorld(scene);
-    vm = world.createViewmodel(); camera.add(vm.root);
+    vm = world.createCameraGear(); camera.add(vm.root);
 
     // 户外 3D 下雨粒子系统（仅户外雨夜庭院可见！）
     rainGroup = new THREE.Group();
@@ -748,13 +807,14 @@ window.FPS_HORROR = (() => {
   function checkBossSoftened(g) {
     if (!g.softened && chainPillars.length === 0 && (g.hp <= 68 || g.redeem >= 65)) {
       g.softened = true;
-      // 3D 人形外观实时转变：从血红鬼衣与鬼脸变成浅米色针织衫与温柔面容！！
-      g.rig.bodyMat.color.setHex(0xdccbb2); g.rig.bodyMat.emissive.setHex(0x3a2a14);
-      g.rig.headMats[4].map = world.tex.faceSoftTex; g.rig.headMats[4].needsUpdate = true;
+      // 写实模型柔和泛起温暖金光，黑血煞气彻底退散！
+      g.rig.bodyMat.emissive.setHex(0xffd27a); g.rig.bodyMat.emissiveIntensity = .42;
+      g.rig.mistRing.material.color.setHex(0xffd87a);
+      g.rig.wisp1.material.color.setHex(0xffe094);
       g.aura.color.setHex(0xffc966);
       scene.fog.color.setHex(0x1f140a); scene.background.setHex(0x1f140a);
       if (window.SFX) SFX.bell();
-      say('✨ 怨气尽散！李慧敏人形褪去血衣、低头掩面轻泣：“道长别打了……”——快走近她按【F 清心渡魂铃】感化她！', 'mercy', 7000);
+      say('✨ 怨气尽散！李慧敏黑血煞气褪去、掩面轻泣：“道长别打了……”——快走近她按【F 清心渡魂铃】感化她！', 'mercy', 7000);
       $('#fpsBossBar').classList.add('soft'); $('#fsk4').classList.add('glow');
       updateObjectiveUI();
     }
@@ -816,13 +876,15 @@ window.FPS_HORROR = (() => {
         const b2 = ghosts.find(g => g.id === 'g_boss2');
         if (b2) { b2.active = true; b2.grp.visible = true; }
         scene.fog.color.setHex(0x180307); scene.background.setHex(0x180307);
-        say('🩸 拔出【巽位镇魂钉】！红纸灯笼剧烈摇晃——【Boss 2 · 红衣纸扎新娘】咔哒扭断脖子冲出冥婚纸廊！！', 'ghost', 6400);
+        showBossIntro('boss_bride.png', '玄阴纸偶 · 红衣纸扎新娘', 'Boss 2 · 纸廊冥婚傀儡');
+        say('🩸 拔出【巽位镇魂钉】！红纸灯笼剧烈摇晃——【Boss 2 · 红衣纸扎新娘】咔哒扭头冲出冥婚纸廊！！', 'ghost', 6400);
       } else if (it.nailNum === 2) {
         say('🩸 拔出【离位 0404 椅底镇魂钉】！整个运营中心屏幕骤红，远处传来李慧敏痛苦的哀嚎……快去西北机房救陈一诺并拔第 3 枚钉！', 'ghost', 5600);
       } else if (it.nailNum === 3) {
         const b3 = ghosts.find(g => g.id === 'g_boss3');
         if (b3) { b3.active = true; b3.grp.visible = true; }
         scene.fog.color.setHex(0x14041a); scene.background.setHex(0x14041a);
+        showBossIntro('boss_priest.png', '血契判官 · 黑袍邪师分魂', 'Boss 3 · 倒八卦锁魂阵主');
         say('🩸 拔出【坤位机房镇魂钉】！黑袍翻卷——【Boss 3 · 血契判官（邪师分魂）】手持哭丧幡降临机房！！躲开脚下红圈！！', 'ghost', 6500);
       }
       checkUnlockBossDoor(); updateObjectiveUI();
@@ -904,9 +966,18 @@ window.FPS_HORROR = (() => {
     $('#fpsResumeBtn').onclick = () => {
       if (window.SFX) { SFX.init(); SFX.droneOn(.6); if (!state.on4F) SFX.rainOn(.055); }
       closeSubModal();
-      const cv = renderer && renderer.domElement;
-      if (cv && cv.requestPointerLock) { try { cv.requestPointerLock(); } catch (_) { } }
-      if (isIntro) say('冷雨倾盆，青禾安全大厦血红招牌在头顶滋滋作响。先去左侧【门卫签到亭】登记入职吧！', '', 5400);
+      const enter3D = () => {
+        paused = false;
+        const cv = renderer && renderer.domElement;
+        if (cv && cv.requestPointerLock) { try { cv.requestPointerLock(); } catch (_) { } }
+        if (isIntro) say('冷雨倾盆，青禾安全大厦血红招牌在头顶滋滋作响。先去左侧【门卫签到亭】登记入职吧！', '', 5400);
+      };
+      if (isIntro && !state.checkedIn) {
+        playCutscene([
+          { img: 'cg_gate_rain.jpg', kicker: '序 幕 · 冬 月 廿 六 · 深 夜 23:45', text: '暴雨倾盆。陈一诺失联后的第二夜，你携百年雷击桃木剑与三清铜铃来到青禾安全大厦铁门外。\n湿冷水泥裂缝里插着三根冒青烟的祭香，门柱旁两盏招魂白灯笼在雨风中悄然摇晃……', sfx: 'bell' },
+          { img: 'cg_gate_rain.jpg', kicker: '茅 山 夜 巡 · 假 装 应 聘', text: '“44K 夜间安全运营，今晚 00:00 终面”——这哪里是招人，分明是拿活人续阵的阴门！\n握紧手中的桃木剑与镇魂符。先去门口签到亭领牌进门，破邪阵、救生人、渡冤魂！', btn: '撑伞步入 3D 雨夜 ›' }
+        ], enter3D);
+      } else enter3D();
     };
     $('#fpsOpenMapFromPause').onclick = openNotebookModal;
     $('#fpsQuitToSite').onclick = () => closeGame(false);
@@ -938,7 +1009,7 @@ window.FPS_HORROR = (() => {
         const b1 = ghosts.find(g => g.id === 'g_boss1');
         if (b1 && !state.boss1Defeated) {
           b1.active = true; b1.grp.visible = true;
-          if (window.SFX) SFX.scareSting();
+          showBossIntro('boss_guard.png', '守门阴差 · 断颈保安老周', 'Boss 1 · 一楼大堂阻道亡魂');
           blackoutUntil = performance.now() + 650;
           say('👻 密码通过的刹那大堂灯灭！提着惨绿纸灯笼的【Boss 1 · 守门阴差保安老周】蹒跚扑出：“四层在吃人，不准上去！！”', 'ghost', 6400);
         }
@@ -1108,10 +1179,16 @@ window.FPS_HORROR = (() => {
     const t0 = performance.now();
     const startY = boss.grp.position.y;
     const fIv = setInterval(() => {
-      const p = Math.min(1, (performance.now() - t0) / 1800);
-      boss.rig.torsoGrp.rotation.x = p * .45; // 鞠躬致谢动画！
-      boss.grp.position.y = startY + p * 1.65;
-      if (p >= 1) { clearInterval(fIv); boss.grp.visible = false; showFinalReportModal(true); }
+      const p = Math.min(1, (performance.now() - t0) / 1500);
+      boss.rig.torsoGrp.rotation.x = p * .35;
+      boss.grp.position.y = startY + p * 1.5;
+      if (p >= 1) {
+        clearInterval(fIv); boss.grp.visible = false;
+        playCutscene([
+          { img: 'cg_li_peace.jpg', kicker: '终 幕 · 释 怀 告 别', text: '红衣与阴霾化作漫天尘光。站在晨曦窗前的李慧敏褪去满身伤痕，露出温柔含泪的微笑：\n“谢谢你，道长……替我告诉心心，妈妈终于准点下班了。”', sfx: 'purify' },
+          { img: 'cg_sunrise_office.jpg', kicker: '破 晓 · 06:15 · 功 德 圆 满', text: '冬雨初歇，金色朝阳洒满空荡而安宁的四层办公区。无数金色莲瓣随晨风飘向晴空。\n楼下警笛与救护车相继赶到——陈一诺平安归家，恶人伏法，此间永无长夜。', btn: '查阅结案文书 ›' }
+        ], () => showFinalReportModal(true));
+      }
     }, 50);
     updateObjectiveUI();
     if (window.onDaoshiPurified) window.onDaoshiPurified({ merit: state.merit, daoName: state.daoName }, false);
@@ -1219,6 +1296,7 @@ window.FPS_HORROR = (() => {
       scene.fog.color.setHex(0x190307); scene.background.setHex(0x190307);
       const boss = ghosts.find(g => g.id === 'g_boss4');
       if (boss) { boss.active = true; boss.grp.visible = true; boss.redeem = Math.min(35, state.memoriesSeen * 10); activeBoss = boss; }
+      showBossIntro('boss_li.png', '0404 怨灵 · 红衣总监李慧敏', '终极 Boss · 破煞感化决战');
       $('#fpsBossBar').classList.add('show');
       say('🚪 “砰——！”404 玻璃面试间轰然反锁！红衣人形李慧敏缓缓转过歪斜的头：“道士，你也来陪我值夜班吗？！”', 'ghost', 6400);
       updateObjectiveUI();
@@ -1234,6 +1312,13 @@ window.FPS_HORROR = (() => {
     });
     if (rainGroup && rainGroup.visible) {
       rainGroup.children.forEach(d => { d.position.y -= 14 * dt; if (d.position.y < .1) d.position.y = 7.5; });
+    }
+    // 摇曳的中式招魂白幡与空气中缓慢飘浮的微尘
+    if (world.banners) {
+      world.banners.forEach(b => { b.phase += dt * 1.9; b.mesh.rotation.z = Math.sin(b.phase) * .09; b.mesh.rotation.x = Math.cos(b.phase * .7) * .06; });
+    }
+    if (world.dustParticles) {
+      world.dustParticles.rotation.y += dt * .008;
     }
     world.interactables.forEach(it => {
       if (it.done) return;
@@ -1414,22 +1499,23 @@ window.FPS_HORROR = (() => {
       const dist = Math.hypot(dx, dz) || .001;
       const pan = Math.max(-1, Math.min(1, (dx / dist) * Math.cos(player.yaw) - (dz / dist) * Math.sin(player.yaw)));
 
-      // 始终让 3D 人形面朝玩家！
+      // 始终让写实 3D 人物面朝玩家，并驱动脚下雾环与缠身阴气丝带！
       g.grp.rotation.y = Math.atan2(dx, dz);
+      g.rig.mistRing.rotation.z += dt * 1.4;
+      g.rig.wisp1.rotation.z += dt * 2.2; g.rig.wisp2.rotation.z -= dt * 1.8;
 
       if (g.softened) {
-        // 感化虚弱态：垂头掩面轻颤
-        g.rig.headGrp.rotation.x = .38; g.rig.headGrp.rotation.z = 0;
-        g.rig.armL.rotation.x = -.65; g.rig.armR.rotation.x = -.65;
-        g.rig.torsoGrp.position.y = 1.0 + Math.sin(now * .004) * .04;
+        g.rig.torsoGrp.rotation.x = .16; g.rig.torsoGrp.rotation.z = 0;
+        g.rig.torsoGrp.position.y = Math.sin(now * .004) * .05;
         return;
       }
       if (now < g.stunUntil) {
-        // 定身抽搐动画
-        g.rig.torsoGrp.rotation.z = Math.sin(now * .06) * .12;
+        g.rig.torsoGrp.rotation.z = Math.sin(now * .06) * .15;
+        g.rig.bodyMat.emissive.setHex(0xffe07d); g.rig.bodyMat.emissiveIntensity = .5;
         return;
       }
       g.rig.torsoGrp.rotation.z = 0;
+      g.rig.bodyMat.emissive.setHex(g.rig.spec.glow); g.rig.bodyMat.emissiveIntensity = g.lungeState === 1 ? .32 : .035;
 
       // 恐怖立体声脚步与低语
       g.stepTimer -= dt;
@@ -1440,20 +1526,18 @@ window.FPS_HORROR = (() => {
       const aggro = (g.kind === 'boss1' || g.kind === 'boss2' || g.kind === 'boss3' || g.kind === 'boss4' || g.kind === 'minion') ? 45 : 13;
       if (dist > aggro) return;
 
-      // 四肢中式恐怖关节步行动画（纸人僵直抬臂 / 厉鬼歪头张爪 / 邪师挥幡）
-      g.walkPhase += dt * (g.lungeState === 2 ? 14 : 6.2);
-      g.rig.legL.rotation.x = Math.sin(g.walkPhase) * .55;
-      g.rig.legR.rotation.x = -Math.sin(g.walkPhase) * .55;
+      // 写实幽灵 3D 肢体飘移/蹒跚/僵直/歪身扑杀动态！
+      g.walkPhase += dt * (g.lungeState === 2 ? 14 : 5.8);
       if (g.rigType === 'paper' || g.rigType === 'minion') {
-        g.rig.armL.rotation.x = -1.45; g.rig.armR.rotation.x = -1.45; // 僵尸纸人双臂平举！
-        g.rig.headGrp.rotation.z = Math.sin(now * .012) * .35;
+        g.rig.torsoGrp.position.y = Math.abs(Math.sin(g.walkPhase)) * .16; // 纸人僵尸僵硬跳跃！
+        g.rig.torsoGrp.rotation.z = Math.sin(g.walkPhase * .5) * .1;
       } else if (g.lungeState === 1 || g.lungeState === 2) {
-        g.rig.headGrp.rotation.z = .68; // 扑杀瞬间歪断脖子 40°！
-        g.rig.armL.rotation.x = -1.9; g.rig.armR.rotation.x = -1.9;
+        g.rig.torsoGrp.rotation.x = .26; // 向前俯冲扑脸！
+        g.rig.torsoGrp.rotation.z = Math.sin(now * .04) * .18;
       } else {
-        g.rig.headGrp.rotation.z = Math.sin(now * .004) * .18;
-        g.rig.armL.rotation.x = -Math.sin(g.walkPhase) * .45 - .35;
-        g.rig.armR.rotation.x = Math.sin(g.walkPhase) * .45 - .55;
+        g.rig.torsoGrp.rotation.x = 0;
+        g.rig.torsoGrp.position.y = Math.sin(g.walkPhase) * .08;
+        g.rig.torsoGrp.rotation.z = Math.sin(g.walkPhase * .5) * .06;
       }
 
       // Boss 2 专属：召唤纸人小鬼
@@ -1548,32 +1632,43 @@ window.FPS_HORROR = (() => {
   }
 
   function updateViewmodel(dt) {
-    if (!vm) return;
-    if (vm.bagua && vm.bagua.visible) vm.bagua.rotation.z += 5.5 * dt;
+    if (vm) {
+      if (vm.bagua && vm.bagua.visible) vm.bagua.rotation.z += 5.5 * dt;
+      if (vm.volCone) vm.volCone.visible = !state.purified && flashlight.intensity > .5;
+    }
+    const rHand = $('#fpSwordImg'), lHand = $('#fpBellImg');
+    if (!rHand || !lHand) return;
+    const bobX = Math.cos(stepAcc) * 8, bobY = Math.abs(Math.sin(stepAcc)) * 12;
+
     if (swordAnim > 0) {
-      swordAnim = Math.max(0, swordAnim - dt * 4.6);
+      swordAnim = Math.max(0, swordAnim - dt * 4.8);
       const a = Math.sin(swordAnim * Math.PI);
+      rHand.classList.toggle('charge', comboStep === 3);
       if (comboStep === 2) {
-        vm.sword.position.set(.2 + a * .32, -.42 + a * .26, -.64 - a * .2);
-        vm.sword.rotation.set(.18 - a * .9, .4 - a * 1.4, -.5 + a * 1.2);
+        rHand.style.transform = `translate(${-a * 165 + bobX}px, ${-a * 75 + bobY}px) rotate(${a * 34}deg) scale(${1 + a * .12})`;
+      } else if (comboStep === 3) {
+        rHand.style.transform = `translate(${-a * 210 + bobX}px, ${-a * 95 + bobY}px) rotate(${-a * 54}deg) scale(${1 + a * .2})`;
       } else {
-        vm.sword.position.set(.44 - a * .52, -.34 + a * .2, -.64 - a * .24);
-        vm.sword.rotation.set(.18 - a * 1.25, -.32 + a * 1.2, .12 + a * .9);
+        rHand.style.transform = `translate(${-a * 175 + bobX}px, ${-a * 42 + bobY}px) rotate(${-a * 42}deg) scale(${1 + a * .1})`;
       }
     } else {
-      vm.sword.position.set(.44, -.34 + Math.sin(stepAcc * 2) * .02, -.64);
-      vm.sword.rotation.set(.18, -.32, .12);
+      rHand.classList.remove('charge');
+      rHand.style.transform = `translate(${bobX}px, ${bobY}px) rotate(${bobX * .22}deg)`;
     }
+
     if (bellAnim > 0) {
-      bellAnim = Math.max(0, bellAnim - dt * 2.5);
-      vm.left.position.set(-.34, -.24 + Math.sin(bellAnim * Math.PI) * .12, -.56);
-      vm.left.rotation.z = Math.sin(bellAnim * Math.PI * 6) * .45;
+      bellAnim = Math.max(0, bellAnim - dt * 2.4);
+      const a = Math.sin(bellAnim * Math.PI);
+      lHand.classList.add('glow');
+      lHand.style.transform = `translate(${a * 72 - bobX}px, ${-a * 88 + bobY}px) rotate(${Math.sin(bellAnim * Math.PI * 8) * 16}deg) scale(${1 + a * .12})`;
     } else if (leftAnim > 0) {
       leftAnim = Math.max(0, leftAnim - dt * 4.2);
-      vm.left.position.set(-.42 + Math.sin(leftAnim * Math.PI) * .25, -.32, -.6 - Math.sin(leftAnim * Math.PI) * .22);
+      const a = Math.sin(leftAnim * Math.PI);
+      lHand.classList.add('glow');
+      lHand.style.transform = `translate(${a * 135 - bobX}px, ${-a * 65 + bobY}px) rotate(${a * 26}deg)`;
     } else {
-      vm.left.position.set(-.42, -.36 - Math.sin(stepAcc * 2) * .018, -.6);
-      vm.left.rotation.z = -.1;
+      lHand.classList.remove('glow');
+      lHand.style.transform = `translate(${-bobX}px, ${bobY}px) rotate(${-bobX * .2}deg)`;
     }
   }
 
