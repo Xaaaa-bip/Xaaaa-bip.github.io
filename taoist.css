@@ -1,0 +1,113 @@
+/* 茅山/赛博道士除祟 & 感化女鬼扩展样式 */
+.btn.tao{background:linear-gradient(135deg,#c98a18,#e7b53b);color:#2b1600!important;border:1px solid #f6d573;font-weight:700;box-shadow:0 4px 14px rgba(217,154,32,.35)}
+.btn.tao:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.mercy{background:linear-gradient(135deg,#198754,#38b27c);color:#fff!important;border:1px solid #7ee3b4;font-weight:700;box-shadow:0 4px 14px rgba(34,160,107,.35)}
+.side-tools a.tao-side{background:linear-gradient(180deg,#fff7dc,#f7df94);color:#6e3d00;border:1px solid #e2b84a;font-weight:700}
+.side-tools a.tao-side:hover{background:linear-gradient(180deg,#ffefc0,#f3ce63);color:#4d2600}
+.tao-banner{background:linear-gradient(90deg,#2d1904,#4e2b07 52%,#2d1904);color:#ffe9a8;border-bottom:1px solid #b88424;padding:9px 0;font-size:13px}
+.tao-banner .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tao-banner b{color:#ffd659}
+.tao-banner .tao-badge{background:#a51d1d;color:#ffe699;padding:2px 8px;border-radius:4px;font-weight:700;font-size:12px;border:1px solid #e6b84c}
+.tao-banner a{color:#ffd659;font-weight:700;cursor:pointer;text-decoration:underline}
+
+/* 网页阶段点击偷窥女鬼反杀 */
+#lurker.on{pointer-events:auto!important;cursor:crosshair}
+#lurker.on::after{content:"🗡️ 点击一剑劈退！";position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(165,24,24,.92);color:#ffeb99;font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid #f4c85b;white-space:nowrap;box-shadow:0 2px 10px #000}
+
+/* 飞符 / 剑气 / 雷击 / 漂浮字特效 */
+.fly-talisman{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg) scale(.4);z-index:260;width:72px;height:144px;background:linear-gradient(180deg,#f9d648,#eab21d);border:2px solid #962210;box-shadow:0 0 28px rgba(255,204,64,.85),inset 0 0 10px rgba(173,32,16,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a8150d;font-family:"SimSun","STKaiti","KaiTi",serif;font-weight:900;font-size:20px;line-height:1.15;letter-spacing:2px;pointer-events:none;animation:talSlap .95s cubic-bezier(.15,.85,.25,1) forwards}
+.fly-talisman::before{content:"敕令";font-size:12px;border:1px solid #a8150d;padding:1px 4px;margin-bottom:4px}
+@keyframes talSlap{0%{opacity:0;transform:translate(-50%,35vh) rotate(-25deg) scale(1.7)}22%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.06)}75%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}100%{opacity:0;transform:translate(-50%,-58%) rotate(4deg) scale(.85)}}
+
+.slash-fx{position:fixed;z-index:255;width:240px;height:18px;pointer-events:none;background:linear-gradient(90deg,transparent,#fff4b8 35%,#ffbe2e 65%,transparent);border-radius:99px;box-shadow:0 0 24px #ffcf4d,0 0 48px #ff9100;transform-origin:center;animation:slashCut .38s ease-out forwards}
+@keyframes slashCut{0%{opacity:0;transform:translate(-50%,-50%) rotate(-32deg) scaleX(.15)}30%{opacity:1;transform:translate(-50%,-50%) rotate(-32deg) scaleX(1.25)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-32deg) scaleX(1.5) translateY(-16px)}}
+
+.thunder-fx{position:fixed;inset:0;z-index:258;pointer-events:none;background:radial-gradient(circle at 50% 38%,rgba(255,250,210,.96),rgba(130,196,255,.55) 45%,rgba(255,204,77,.2) 78%,transparent);animation:thunderPop .58s ease-out forwards}
+@keyframes thunderPop{0%{opacity:1}18%{opacity:.25}34%{opacity:.95}100%{opacity:0}}
+
+.dmg-pop{position:fixed;z-index:265;pointer-events:none;font-weight:900;font-size:24px;text-shadow:0 2px 10px rgba(0,0,0,.9);white-space:nowrap;animation:dmgRise 1.05s ease-out forwards}
+.dmg-pop.atk{color:#ffda47}
+.dmg-pop.mercy{color:#7effc3}
+.dmg-pop.hurt{color:#ff5a5a}
+@keyframes dmgRise{0%{opacity:0;transform:translate(-50%,0) scale(.75)}18%{opacity:1;transform:translate(-50%,-18px) scale(1.12)}100%{opacity:0;transform:translate(-50%,-68px) scale(.95)}}
+
+/* 聊天框道士按钮高亮 */
+.chat-quick span.tao-q{background:#fff6d6;border-color:#dfb042;color:#7c4300;font-weight:700}
+.chat-quick span.tao-q:hover{background:#ffea9e}
+
+/* VR 探索期纯阳法眼与打鬼弱点 */
+#vr.tao-mode .vr-dark{background:radial-gradient(circle 225px at var(--x,50%) var(--y,50%),rgba(255,232,155,.12) 0,rgba(255,204,92,.06) 46%,rgba(8,6,2,.86) 100%)}
+.vr-ghost-hit{position:absolute;z-index:12;transform:translate(-50%,-50%);padding:12px 18px;border-radius:14px;background:rgba(150,18,18,.84);border:2px solid #ffd55a;color:#fff6cc;font-weight:700;cursor:crosshair;box-shadow:0 0 26px rgba(255,180,45,.75);animation:pulseTarget 1.1s infinite alternate;text-align:center}
+.vr-ghost-hit small{display:block;font-size:11px;color:#ffd66b;margin-top:3px;font-weight:400}
+@keyframes pulseTarget{from{transform:translate(-50%,-50%) scale(.96)}to{transform:translate(-50%,-50%) scale(1.06)}}
+
+.vr-tao-bar{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);z-index:16;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(94vw,680px)}
+.tao-skill{position:relative;overflow:hidden;border:1px solid #d9a73a;background:linear-gradient(180deg,#2d1d06,#191003);color:#ffe9a6;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:700;min-width:136px;text-align:left;transition:transform .12s,box-shadow .15s,border-color .15s;user-select:none}
+.tao-skill:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 18px rgba(255,205,74,.45);border-color:#ffe17a}
+.tao-skill:disabled{opacity:.48;cursor:not-allowed}
+.tao-skill b{display:block;font-size:14px}
+.tao-skill small{display:block;font-size:11px;color:#d6bc7c;font-weight:400;margin-top:2px}
+.tao-skill .key{position:absolute;right:8px;top:6px;font-size:11px;background:rgba(255,219,102,.18);padding:1px 6px;border-radius:4px;color:#ffd86b}
+.tao-skill.glow-mercy{background:linear-gradient(180deg,#12472e,#082819);border-color:#69f0ae;color:#d8ffe9;box-shadow:0 0 24px rgba(105,240,174,.65);animation:mercyPulse 1s infinite alternate}
+@keyframes mercyPulse{from{box-shadow:0 0 12px rgba(105,240,174,.45)}to{box-shadow:0 0 28px rgba(105,240,174,.95)}}
+
+/* Boss 战斗场地 */
+.boss-arena{position:absolute;inset:0;overflow:hidden;background:#0a0608;transition:background 1.2s}
+.boss-arena.soft{background:radial-gradient(circle at 50% 42%,#3a2614,#1a1010 65%,#0c0809)}
+.boss-arena.dawn{background:radial-gradient(circle at 50% 35%,#ffefc2,#e9b55f 45%,#664834 100%)}
+.boss-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:contrast(1.15) saturate(.6);transition:filter 1s,opacity 1s}
+.boss-arena.soft .boss-bg{opacity:.42;filter:sepia(.35) brightness(.95) saturate(.95)}
+.boss-hud{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:20;width:min(94vw,740px);background:rgba(16,10,10,.86);border:1px solid rgba(235,184,72,.55);border-radius:12px;padding:12px 16px;backdrop-filter:blur(6px)}
+.boss-hud-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.boss-title{font-size:15px;font-weight:700;color:#ffe49b}
+.boss-title span{font-size:12px;color:#ff9c9c;margin-left:8px;font-weight:400}
+.player-stats{font-size:12px;color:#d6e9ff;display:flex;gap:12px;align-items:center}
+.bar-row{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:12px}
+.bar-row label{width:78px;color:#e5d8bc;flex-shrink:0}
+.bar-track{flex:1;height:11px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.bar-fill{height:100%;transition:width .28s ease}
+.bar-fill.hp{background:linear-gradient(90deg,#8d1122,#e83c4c)}
+.bar-fill.redeem{background:linear-gradient(90deg,#d89614,#ffe26a,#6ff5b0)}
+.bar-fill.yang{background:linear-gradient(90deg,#1a8f9a,#56e0d4)}
+.bar-val{width:46px;text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+
+.boss-entity{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:12;width:min(44vw,220px);text-align:center;cursor:crosshair;transition:left .65s cubic-bezier(.2,.8,.3,1),top .65s cubic-bezier(.2,.8,.3,1),transform .18s}
+.boss-entity img{width:100%;height:220px;object-fit:cover;border-radius:16px;border:2px solid rgba(220,48,48,.75);box-shadow:0 0 36px rgba(170,15,28,.75);transition:filter .5s,border-color .5s,box-shadow .5s}
+.boss-entity.stunned img{border-color:#ffd754;box-shadow:0 0 36px rgba(255,215,84,.9);filter:sepia(.5) brightness(1.15)}
+.boss-entity.charging img{border-color:#ff2a2a;box-shadow:0 0 55px rgba(255,30,30,1);transform:scale(1.12)}
+.boss-entity.soft img{border-color:#7bf5bc;box-shadow:0 0 42px rgba(255,215,120,.85);filter:brightness(1.06) saturate(1.05)}
+.boss-entity.hit{animation:bossHit .24s linear}
+@keyframes bossHit{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-56%,-48%) rotate(-4deg)}75%{transform:translate(-44%,-52%) rotate(4deg)}}
+.boss-tag{margin-top:8px;display:inline-block;background:rgba(0,0,0,.78);color:#ffdf88;border:1px solid rgba(255,210,92,.5);border-radius:99px;padding:3px 12px;font-size:12px}
+.boss-speech{position:absolute;left:50%;bottom:158px;transform:translateX(-50%);z-index:18;width:min(90vw,640px);background:rgba(12,8,8,.84);border:1px solid rgba(255,215,115,.42);border-radius:10px;padding:10px 16px;text-align:center;font-size:15px;line-height:1.65;color:#fff3d6}
+
+/* 可点击斩断的诅咒弹幕 */
+.curse-orb{position:absolute;z-index:15;padding:7px 13px;border-radius:99px;background:rgba(148,12,24,.92);border:1px solid #ff7c7c;color:#fff;font-size:13px;font-weight:700;cursor:crosshair;box-shadow:0 0 18px rgba(255,48,48,.75);white-space:nowrap;animation:orbFloat 1.2s infinite alternate}
+.curse-orb:hover{transform:scale(1.1);border-color:#ffe470}
+@keyframes orbFloat{from{margin-top:-4px}to{margin-top:4px}}
+
+/* 感化三连开解弹窗（Boss 战内） */
+.redeem-overlay{position:absolute;inset:0;z-index:30;background:rgba(18,12,6,.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px}
+.redeem-card{width:min(94vw,540px);background:linear-gradient(180deg,#2b1c0a,#1a1106);border:2px solid #ecc154;border-radius:14px;padding:22px 20px;color:#fff4d8;box-shadow:0 0 42px rgba(255,204,77,.4)}
+.redeem-card h3{margin:0 0 8px;color:#ffd86b;font-size:19px}
+.redeem-card .ghost-cry{background:rgba(255,255,255,.07);border-left:3px solid #f0c050;padding:10px 12px;border-radius:6px;margin:12px 0 16px;font-size:14px;line-height:1.7;color:#ffe9c2}
+.redeem-choices{display:flex;flex-direction:column;gap:10px}
+.redeem-choices button{text-align:left;padding:12px 14px;border-radius:10px;border:1px solid #d9a73a;background:rgba(255,214,92,.12);color:#fff6d6;font-size:14px;line-height:1.5;cursor:pointer;transition:.15s}
+.redeem-choices button:hover{background:rgba(255,214,92,.28);transform:translateX(4px);border-color:#ffe78f}
+
+/* 道士感化真结局 & 阳气净化模式 */
+.end.tao-good{background:radial-gradient(circle at 50% 12%,#fff6da,#f6dfb0 48%,#e9c98d 100%)!important;color:#3d2508!important}
+.end.tao-good h1{color:#8f4d00!important;text-shadow:0 2px 18px rgba(255,212,92,.65)}
+.end.tao-good .sub{color:#8f5e1a!important}
+.end.tao-good .contract{background:#fffdf6!important;color:#35210a!important;border:2px solid #c9922c!important;box-shadow:0 12px 36px rgba(145,92,16,.22)!important}
+.end.tao-good .contract h2{color:#9a1f16!important;border-bottom:1px dashed #d6ad5c;padding-bottom:8px}
+.end.tao-good .seal{color:#b81d13!important;border-color:#b81d13!important;background:rgba(255,244,210,.78)}
+.end.tao-good .end-photos figure img{filter:sepia(.12) brightness(1.06) saturate(1.08)!important;border:2px solid #d9a73a}
+.end.tao-good .end-photos figcaption{color:#5e390b!important}
+.end.tao-good .typer{color:#8c3c00!important}
+.end.tao-good .end-series{background:rgba(255,250,235,.85)!important;border-color:#d8ae58!important;color:#4d2f0a!important}
+.end.tao-good .end-foot{color:#7a4e15!important}
+
+body.purified .topnav{background:linear-gradient(90deg,#165c5c,#1f7a6e)!important}
+body.purified .debunk{background:#fff9e6!important;border-color:#ebd286!important;color:#6c4305!important}
+body.purified .job-hero.purified-hero{background:linear-gradient(135deg,#1d6d63,#2c8c72 60%,#b98a28)!important}
