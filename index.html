@@ -4,15 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0f4b4b">
-<title>大厂直聘 - 茅山道士夜间除祟特别版</title>
-<meta name="description" content="大厂直聘，专注互联网与安全技术人才招聘。道士接单除祟特别版：攻破女鬼怨气，以道感化渡她下班。">
-<meta property="og:title" content="安全运营工程师 44K·14薪 - 道士除祟版">
-<meta property="og:description" content="青禾安全4层阴气冲天，道长假装应聘上门打鬼感化。">
+<title>青禾夜谈 · 0404 渡魂录（大厂直聘特别剧情版）</title>
+<meta name="description" content="七章完整中式悬疑道士打鬼与感化渡魂互动剧情游戏，全程20-30分钟：搜证、解谜、亲手画符、四场道法斗法与感化真结局。">
+<meta property="og:title" content="青禾夜谈 · 0404 渡魂录">
+<meta property="og:description" content="化身茅山夜巡道长，夜探青禾安全4层，破镇魂邪阵、救陈一诺、渡化李慧敏。">
 <meta property="og:image" content="assets/office_normal.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300bebd'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E厂%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="boss.css?v=4">
 <link rel="stylesheet" href="taoist.css">
+<link rel="stylesheet" href="fps.css">
 </head>
 <body class="lv0">
 <header class="topnav">
@@ -51,7 +52,6 @@
   </div>
 </section>
 
-<div class="tao-banner" id="taoBanner"><div class="wrap"><div><span class="tao-badge">☯️ 茅山除祟委任</span> <span id="taoBannerText">道长已携带【桃木剑 · 镇魂黄符 · 五雷正法 · 清心铜铃】，青禾安全 4 层阴气异常，点击前往破煞感化！</span></div><div><a data-job="j404" id="taoGoJob">直奔 4 层岗位</a> · <a data-act="taoist">法器袋</a> · <a data-act="tao_vr">直接开坛打鬼 ›</a></div></div></div>
 <div class="debunk" id="debunk"><div class="wrap"><span>平台公告</span><p>网传“青禾安全夜间岗位多名候选人失联”为不实信息。该岗位已完成企业资质复核，请放心沟通。</p><a data-job="j404">查看核验职位 &gt;</a></div></div>
 <div class="ticker" id="ticker"><div class="wrap"><span>📣</span><div id="tickerTrack"></div></div></div>
 
@@ -73,7 +73,7 @@
 </footer>
 
 <aside class="side-tools">
-  <a data-act="taoist" class="tao-side"><i>☯️</i><span>道士法器</span><em class="dot" id="taoDot"></em></a>
+  <a data-act="taoist" class="tao-side"><i>☯️</i><span>渡魂剧情</span><em class="dot on" id="taoDot"></em></a>
   <a data-act="chat"><i>💬</i><span>在线沟通</span><em class="dot" id="chatDot"></em></a>
   <a data-act="login"><i>📄</i><span>我的简历</span></a>
   <a data-act="top"><i>↑</i><span>回顶部</span></a>
@@ -90,7 +90,11 @@
 <div class="toast" id="toast"></div>
 <canvas id="noise"></canvas><div id="vignette"></div><div id="lurker"><img src="assets/face_jumpscare.jpg"></div><div id="flash"></div><div id="vr"></div>
 
+<script src="three.min.js"></script>
 <script src="audio.js"></script>
-<script src="app.js?v=9"></script>
+<script src="story_data.js"></script>
+<script src="fps_world.js"></script>
+<script src="fps_game.js"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

@@ -378,7 +378,7 @@ function renderDetail(id, root) {
       <div class='title-line'><h1>${cursed && S.purified ? '夜间安全运营工程师 · 已超度封存' : (cursed && S.lv >= 3 ? '夜间安全运营工程师 · 她替你留了位置' : normalTitle(j))}</h1><div class='salary'>${cursed && S.purified ? '功德圆满' : salaryOf(j)}</div></div>
       <div class='base-meta'><span>${areaOf(j)}</span><i>|</i><span>${j.exp}</span><i>|</i><span>${j.edu}</span><i>|</i><span>${j.type}</span></div>
       <div class='welfare'>${Array.from(new Set(j.tags.concat(['五险一金', '带薪年假']))).slice(0, 7).map(t => `<span>${t}</span>`).join('')}</div>
-      <div class='hero-actions'><a class='btn line' data-act='fav'>♡ 收藏</a><a class='btn' data-act='chat'>立即沟通</a><a class='btn line' data-act='apply'>投递简历</a>${cursed ? `<a class='btn tao' data-act='tao_vr'>${S.purified ? '☯️ 重温 4 层打鬼感化' : '☯️ 亮出道牒 · 上门打鬼感化'}</a>` : ''}<a class='btn red' data-act='vr'>${cursed && S.lv >= 3 ? '进入面试间（她在等你）' : '视频看公司'}</a></div>
+      <div class='hero-actions'><a class='btn line' data-act='fav'>♡ 收藏</a><a class='btn' data-act='chat'>立即沟通</a><a class='btn line' data-act='apply'>投递简历</a>${cursed ? `<a class='btn tao' data-act='tao_vr'>${S.purified ? '☯️ 重温七章渡魂剧情' : '☯️ 接下夜巡委托 · 完整七章剧情'}</a>` : ''}<a class='btn red' data-act='vr'>${cursed && S.lv >= 3 ? '进入面试间（她在等你）' : '视频看公司'}</a></div>
       <div class='hero-meta'>${posted} · 浏览 ${cursed ? (S.lv >= 2 ? '1' : '12,408') : '2,341'} 次 · <a data-act='report'>举报</a> · <a data-act='share'>分享</a></div>
     </div><div class='job-hero-right'><div class='boss-mini'><div class='boss-avatar-wrap'>${cursed ? `<img id='bossImg' src='${A('hr_normal')}'>` : `<span class='avatar boss-avatar'>${j.logo}</span>`}</div><div class='boss-mini-info'><b>${bossName}</b><small>${bossTitle} · ${j.company}</small><em class='online'><i></i>${cursed && S.lv >= 2 ? '最后在线：1 年前' : '在线'}</em></div><a class='btn' data-act='chat'>立即沟通</a></div><div class='verify-row'><span>✓ 营业执照已认证</span><span>✓ 企业直招</span></div></div></div>
   </div></div>
@@ -623,11 +623,11 @@ document.addEventListener('click', e => {
   else if (a === 'map') { mapModal(t.dataset.addr); act(); }
   else if (a === 'searchmap') { searchMapModal(); act(); }
   else if (a === 'share') { showShare(e); act(); }
-  else if (a === 'taoist') { taoistModal(); }
-  else if (a === 'tao_vr') { S.taoist = true; save(); startTaoistVR(); }
+  else if (a === 'taoist') { window.FPS_HORROR ? window.FPS_HORROR.open() : taoistModal(); }
+  else if (a === 'tao_vr') { S.taoist = true; save(); window.FPS_HORROR ? window.FPS_HORROR.open() : startTaoistVR(); }
   else if (a === 'vr') {
     if (!location.hash.includes('j404')) { toast('该公司暂未开放线上参观，青禾安全支持夜间实景参观'); act(); }
-    else if (S.taoist) { startTaoistVR(); }
+    else if (S.taoist) { window.FPS_HORROR ? window.FPS_HORROR.open() : startTaoistVR(); }
     else if (S.lv < 3) {
       if (!S.clues.length) { toast('夜间实景画面正在校准，建议先翻看公司照片与面试评价核实环境', 3300); act(); }
       else { toast('面试间信号已接通……里面好像刚有人坐下', 2600); setLv(3); }
@@ -1539,10 +1539,27 @@ async function endingTaoistFail() {
   };
 }
 
+/* ---------- 与七章完整剧情引擎互通 ---------- */
+window.onDaoshiPurified = (st, jump) => {
+  S.purified = true; S.lv = 0; S.ended = true;
+  if (st) { S.merit = st.merit || S.merit; if (st.daoName) S.name = st.daoName; }
+  save();
+  appliedLv = -1;
+  if (jump) {
+    location.hash = '#/job/j404';
+    route();
+    applyLv(false);
+    toast('☀️ 青禾安全 4 层怨气已彻底化解！欢迎道长重回人间阳气版', 3600);
+  }
+};
+
 /* ---------- 启动 ---------- */
 route();
 applyLv(false);
 setTimeout(() => locateCity(false), 700);
-if (S.lv === 3) { setTimeout(() => toast('欢迎回来，' + playerName() + '。她一直在等你。', 2800), 800); document.addEventListener('click', function f() { SFX.droneOn(1); SFX.musicBox(true, .07); document.removeEventListener('click', f); }); }
-if (S.ended) setTimeout(() => toast('欢迎回来，' + playerName() + '。', 2400), 800);
+if (S.lv === 3 && !S.purified) { setTimeout(() => toast('欢迎回来，' + playerName() + '。她一直在等你。', 2800), 800); document.addEventListener('click', function f() { SFX.droneOn(1); SFX.musicBox(true, .07); document.removeEventListener('click', f); }); }
+if (S.ended && !S.purified) setTimeout(() => toast('欢迎回来，' + playerName() + '。', 2400), 800);
+if (window.FPS_HORROR && !new URLSearchParams(location.search).has('browse')) {
+  if (!S.purified) setTimeout(() => window.FPS_HORROR.open(), 120);
+}
 })();

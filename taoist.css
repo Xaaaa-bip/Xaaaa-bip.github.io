@@ -1,113 +1,201 @@
-/* 茅山/赛博道士除祟 & 感化女鬼扩展样式 */
-.btn.tao{background:linear-gradient(135deg,#c98a18,#e7b53b);color:#2b1600!important;border:1px solid #f6d573;font-weight:700;box-shadow:0 4px 14px rgba(217,154,32,.35)}
-.btn.tao:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn.mercy{background:linear-gradient(135deg,#198754,#38b27c);color:#fff!important;border:1px solid #7ee3b4;font-weight:700;box-shadow:0 4px 14px rgba(34,160,107,.35)}
-.side-tools a.tao-side{background:linear-gradient(180deg,#fff7dc,#f7df94);color:#6e3d00;border:1px solid #e2b84a;font-weight:700}
-.side-tools a.tao-side:hover{background:linear-gradient(180deg,#ffefc0,#f3ce63);color:#4d2600}
-.tao-banner{background:linear-gradient(90deg,#2d1904,#4e2b07 52%,#2d1904);color:#ffe9a8;border-bottom:1px solid #b88424;padding:9px 0;font-size:13px}
-.tao-banner .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.tao-banner b{color:#ffd659}
-.tao-banner .tao-badge{background:#a51d1d;color:#ffe699;padding:2px 8px;border-radius:4px;font-weight:700;font-size:12px;border:1px solid #e6b84c}
-.tao-banner a{color:#ffd659;font-weight:700;cursor:pointer;text-decoration:underline}
+/* 《青禾夜谈 · 0404 渡魂录》电影级中式悬疑道士 RPG 样式 */
+:root{
+  --gold:#e5bc5b; --gold-soft:#f7dfa0; --gold-deep:#9a6b1d;
+  --cinnabar:#b8291d; --jade:#37b887; --ink:#0c0f14; --paper:#f6efe0;
+}
 
-/* 网页阶段点击偷窥女鬼反杀 */
-#lurker.on{pointer-events:auto!important;cursor:crosshair}
-#lurker.on::after{content:"🗡️ 点击一剑劈退！";position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(165,24,24,.92);color:#ffeb99;font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid #f4c85b;white-space:nowrap;box-shadow:0 2px 10px #000}
+/* 招聘页内的克制暗金道士入口按钮（不再使用土味横幅） */
+.btn.tao{background:linear-gradient(135deg,#2d2210,#4d3716);color:#f9e29c!important;border:1px solid #c99b3b;font-weight:700;box-shadow:0 4px 16px rgba(168,121,28,.28);letter-spacing:.5px}
+.btn.tao:hover{background:linear-gradient(135deg,#3d2e14,#694b1c);transform:translateY(-1px)}
+.btn.mercy{background:linear-gradient(135deg,#155e49,#22896a);color:#f0fff8!important;border:1px solid #6bd9b2;font-weight:700}
+.side-tools a.tao-side{background:linear-gradient(180deg,#1f1a12,#120f0a);color:#f3d27d;border:1px solid #a87f2d;font-weight:700}
+.side-tools a.tao-side:hover{background:#2d2417;color:#ffe7a6}
+.chat-quick span.tao-q{background:#fdf7e6;border-color:#d8b35a;color:#6c4609;font-weight:600}
+.chat-quick span.tao-q:hover{background:#f9ebc2}
 
-/* 飞符 / 剑气 / 雷击 / 漂浮字特效 */
-.fly-talisman{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg) scale(.4);z-index:260;width:72px;height:144px;background:linear-gradient(180deg,#f9d648,#eab21d);border:2px solid #962210;box-shadow:0 0 28px rgba(255,204,64,.85),inset 0 0 10px rgba(173,32,16,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a8150d;font-family:"SimSun","STKaiti","KaiTi",serif;font-weight:900;font-size:20px;line-height:1.15;letter-spacing:2px;pointer-events:none;animation:talSlap .95s cubic-bezier(.15,.85,.25,1) forwards}
-.fly-talisman::before{content:"敕令";font-size:12px;border:1px solid #a8150d;padding:1px 4px;margin-bottom:4px}
-@keyframes talSlap{0%{opacity:0;transform:translate(-50%,35vh) rotate(-25deg) scale(1.7)}22%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.06)}75%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}100%{opacity:0;transform:translate(-50%,-58%) rotate(4deg) scale(.85)}}
+/* 全屏电影级互动剧场容器 */
+#storyRoot{position:fixed;inset:0;z-index:210;display:none;background:#07090d;color:#eee6d8;font-family:"PingFang SC","Microsoft YaHei","Noto Serif SC",sans-serif;overflow:hidden;user-select:none}
+#storyRoot.open{display:flex;flex-direction:column}
 
-.slash-fx{position:fixed;z-index:255;width:240px;height:18px;pointer-events:none;background:linear-gradient(90deg,transparent,#fff4b8 35%,#ffbe2e 65%,transparent);border-radius:99px;box-shadow:0 0 24px #ffcf4d,0 0 48px #ff9100;transform-origin:center;animation:slashCut .38s ease-out forwards}
-@keyframes slashCut{0%{opacity:0;transform:translate(-50%,-50%) rotate(-32deg) scaleX(.15)}30%{opacity:1;transform:translate(-50%,-50%) rotate(-32deg) scaleX(1.25)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-32deg) scaleX(1.5) translateY(-16px)}}
+/* 背景层与情绪滤镜 */
+.st-stage{position:relative;flex:1;overflow:hidden;background:#07090d}
+.st-bg-wrap{position:absolute;inset:0;overflow:hidden}
+.st-bg{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;transition:opacity .9s ease,filter 1.1s ease,transform 8s ease-out;transform:scale(1.03)}
+.st-stage.mood-rain .st-bg{filter:brightness(.52) contrast(1.12) saturate(.68) hue-rotate(175deg)}
+.st-stage.mood-cold .st-bg{filter:brightness(.48) contrast(1.18) saturate(.55)}
+.st-stage.mood-blood .st-bg{filter:brightness(.44) contrast(1.26) saturate(1.1) sepia(.35) hue-rotate(-32deg)}
+.st-stage.mood-amber .st-bg{filter:brightness(.64) contrast(1.04) sepia(.46) saturate(1.05)}
+.st-stage.mood-dawn .st-bg{filter:brightness(.88) contrast(1.02) sepia(.18) saturate(1.12)}
+.st-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,transparent 28%,rgba(5,7,11,.78) 88%,rgba(3,4,7,.96) 100%)}
+.st-stage.mood-dawn .st-vignette{background:radial-gradient(circle at 50% 30%,rgba(255,232,168,.18) 0,rgba(40,26,12,.38) 85%,rgba(25,16,8,.68) 100%)}
+.st-rain{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.55}
 
-.thunder-fx{position:fixed;inset:0;z-index:258;pointer-events:none;background:radial-gradient(circle at 50% 38%,rgba(255,250,210,.96),rgba(130,196,255,.55) 45%,rgba(255,204,77,.2) 78%,transparent);animation:thunderPop .58s ease-out forwards}
-@keyframes thunderPop{0%{opacity:1}18%{opacity:.25}34%{opacity:.95}100%{opacity:0}}
+/* 顶部纤细剧场状态栏 */
+.st-topbar{position:relative;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:linear-gradient(180deg,rgba(8,10,15,.94),rgba(8,10,15,.72));border-bottom:1px solid rgba(229,188,91,.24);font-size:13px;flex-wrap:wrap}
+.st-chap{display:flex;align-items:center;gap:10px}
+.st-chap .tag{background:rgba(229,188,91,.14);border:1px solid rgba(229,188,91,.5);color:var(--gold-soft);padding:2px 9px;border-radius:4px;font-size:12px;font-family:"SimSun","Songti SC",serif;letter-spacing:1px}
+.st-chap b{color:#fff3d6;font-size:14px;letter-spacing:.6px}
+.st-chap small{color:#9aa3b2;font-size:12px}
+.st-metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.st-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:3px 10px;font-size:12px;color:#ded6c8}
+.st-pill b{color:var(--gold)}
+.st-nav-btns{display:flex;gap:8px}
+.st-btn-sm{background:rgba(229,188,91,.1);border:1px solid rgba(229,188,91,.36);color:#f5dea2;padding:4px 11px;border-radius:6px;cursor:pointer;font-size:12px;transition:.15s}
+.st-btn-sm:hover{background:rgba(229,188,91,.26);color:#fff}
+.st-btn-sm.muted{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#c4cad4}
 
-.dmg-pop{position:fixed;z-index:265;pointer-events:none;font-weight:900;font-size:24px;text-shadow:0 2px 10px rgba(0,0,0,.9);white-space:nowrap;animation:dmgRise 1.05s ease-out forwards}
-.dmg-pop.atk{color:#ffda47}
-.dmg-pop.mercy{color:#7effc3}
-.dmg-pop.hurt{color:#ff5a5a}
-@keyframes dmgRise{0%{opacity:0;transform:translate(-50%,0) scale(.75)}18%{opacity:1;transform:translate(-50%,-18px) scale(1.12)}100%{opacity:0;transform:translate(-50%,-68px) scale(.95)}}
+/* 章节过场大字卡 */
+.st-titlecard{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#151210,#06070a 75%);text-align:center;padding:24px;animation:fadeIn .55s ease}
+.st-titlecard .num{font-family:"SimSun","Songti SC",serif;color:var(--gold);letter-spacing:6px;font-size:14px;margin-bottom:12px;opacity:.9}
+.st-titlecard h2{font-family:"SimSun","Songti SC",serif;font-size:clamp(28px,5vw,44px);color:#fff4da;margin:0 0 14px;letter-spacing:5px;text-shadow:0 4px 28px rgba(229,188,91,.35)}
+.st-titlecard p{max-width:540px;color:#b8b0a0;font-size:15px;line-height:1.9;margin:0 0 28px}
+.st-titlecard .line{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 20px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-/* 聊天框道士按钮高亮 */
-.chat-quick span.tao-q{background:#fff6d6;border-color:#dfb042;color:#7c4300;font-weight:700}
-.chat-quick span.tao-q:hover{background:#ffea9e}
+/* 立绘/人物肖像区 */
+.st-portrait{position:absolute;left:50%;top:11%;transform:translateX(-50%);z-index:8;display:flex;flex-direction:column;align-items:center;pointer-events:none;transition:opacity .45s,transform .45s}
+.st-portrait img{width:176px;height:176px;object-fit:cover;border-radius:14px;border:2px solid rgba(229,188,91,.55);box-shadow:0 16px 46px rgba(0,0,0,.78);transition:filter .5s}
+.st-portrait.ghost img{border-color:rgba(196,46,46,.78);box-shadow:0 0 42px rgba(176,22,22,.65);filter:contrast(1.12) saturate(.75)}
+.st-portrait.memory img{filter:sepia(.32) brightness(1.02);border-color:rgba(240,192,98,.75)}
+.st-portrait span{margin-top:8px;background:rgba(10,12,18,.84);border:1px solid rgba(229,188,91,.38);color:var(--gold-soft);padding:2px 12px;border-radius:99px;font-size:12px;letter-spacing:1px}
 
-/* VR 探索期纯阳法眼与打鬼弱点 */
-#vr.tao-mode .vr-dark{background:radial-gradient(circle 225px at var(--x,50%) var(--y,50%),rgba(255,232,155,.12) 0,rgba(255,204,92,.06) 46%,rgba(8,6,2,.86) 100%)}
-.vr-ghost-hit{position:absolute;z-index:12;transform:translate(-50%,-50%);padding:12px 18px;border-radius:14px;background:rgba(150,18,18,.84);border:2px solid #ffd55a;color:#fff6cc;font-weight:700;cursor:crosshair;box-shadow:0 0 26px rgba(255,180,45,.75);animation:pulseTarget 1.1s infinite alternate;text-align:center}
-.vr-ghost-hit small{display:block;font-size:11px;color:#ffd66b;margin-top:3px;font-weight:400}
-@keyframes pulseTarget{from{transform:translate(-50%,-50%) scale(.96)}to{transform:translate(-50%,-50%) scale(1.06)}}
+/* 底部视觉小说对话框 */
+.st-dialog-wrap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:18;width:min(94vw,860px)}
+.st-choices{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.st-choice{text-align:left;padding:12px 18px;border-radius:10px;background:rgba(15,18,26,.92);border:1px solid rgba(229,188,91,.48);color:#fff3d6;font-size:14.5px;line-height:1.55;cursor:pointer;transition:.16s;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.st-choice:hover{background:rgba(52,38,16,.95);border-color:#ffe084;transform:translateX(5px);box-shadow:0 4px 20px rgba(229,188,91,.24)}
+.st-choice .ctag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(229,188,91,.16);color:var(--gold-soft);white-space:nowrap}
+.st-choice.mercy .ctag{background:rgba(55,184,135,.2);color:#85f3c8}
 
-.vr-tao-bar{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);z-index:16;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(94vw,680px)}
-.tao-skill{position:relative;overflow:hidden;border:1px solid #d9a73a;background:linear-gradient(180deg,#2d1d06,#191003);color:#ffe9a6;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:700;min-width:136px;text-align:left;transition:transform .12s,box-shadow .15s,border-color .15s;user-select:none}
-.tao-skill:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 18px rgba(255,205,74,.45);border-color:#ffe17a}
-.tao-skill:disabled{opacity:.48;cursor:not-allowed}
-.tao-skill b{display:block;font-size:14px}
-.tao-skill small{display:block;font-size:11px;color:#d6bc7c;font-weight:400;margin-top:2px}
-.tao-skill .key{position:absolute;right:8px;top:6px;font-size:11px;background:rgba(255,219,102,.18);padding:1px 6px;border-radius:4px;color:#ffd86b}
-.tao-skill.glow-mercy{background:linear-gradient(180deg,#12472e,#082819);border-color:#69f0ae;color:#d8ffe9;box-shadow:0 0 24px rgba(105,240,174,.65);animation:mercyPulse 1s infinite alternate}
-@keyframes mercyPulse{from{box-shadow:0 0 12px rgba(105,240,174,.45)}to{box-shadow:0 0 28px rgba(105,240,174,.95)}}
+.st-dialog{background:linear-gradient(180deg,rgba(13,16,23,.92),rgba(9,11,16,.97));border:1px solid rgba(229,188,91,.42);border-radius:14px;padding:18px 22px 16px;box-shadow:0 14px 44px rgba(0,0,0,.72);backdrop-filter:blur(10px);cursor:pointer;min-height:126px;position:relative}
+.st-speaker{display:inline-flex;align-items:center;gap:8px;margin-bottom:8px;font-size:15px;font-weight:700;color:var(--gold-soft);letter-spacing:1px}
+.st-speaker.ghost{color:#ff9494}
+.st-speaker.narr{color:#9db2c8;font-weight:600;font-size:13px}
+.st-speaker.tao{color:#ffe07d}
+.st-speaker.girl{color:#9be7cf}
+.st-text{font-size:15.5px;line-height:1.85;color:#f1ece2;min-height:58px;white-space:pre-line}
+.st-next-hint{position:absolute;right:18px;bottom:11px;font-size:12px;color:rgba(229,188,91,.76);animation:blinkHint 1.2s infinite}
+@keyframes blinkHint{0%,100%{opacity:.35}50%{opacity:1}}
 
-/* Boss 战斗场地 */
-.boss-arena{position:absolute;inset:0;overflow:hidden;background:#0a0608;transition:background 1.2s}
-.boss-arena.soft{background:radial-gradient(circle at 50% 42%,#3a2614,#1a1010 65%,#0c0809)}
-.boss-arena.dawn{background:radial-gradient(circle at 50% 35%,#ffefc2,#e9b55f 45%,#664834 100%)}
-.boss-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:contrast(1.15) saturate(.6);transition:filter 1s,opacity 1s}
-.boss-arena.soft .boss-bg{opacity:.42;filter:sepia(.35) brightness(.95) saturate(.95)}
-.boss-hud{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:20;width:min(94vw,740px);background:rgba(16,10,10,.86);border:1px solid rgba(235,184,72,.55);border-radius:12px;padding:12px 16px;backdrop-filter:blur(6px)}
-.boss-hud-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+/* 自由搜证场景热点 */
+.st-explore-bar{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:16;width:min(92vw,760px);background:rgba(10,13,20,.88);border:1px solid rgba(229,188,91,.4);border-radius:10px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.st-explore-bar b{color:var(--gold-soft)}
+.st-hotspot{position:absolute;z-index:14;transform:translate(-50%,-50%);background:rgba(14,18,28,.88);border:1.5px solid var(--gold);color:#fff5d6;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 0 22px rgba(229,188,91,.45);transition:.18s;white-space:nowrap}
+.st-hotspot:hover{transform:translate(-50%,-50%) scale(1.08);background:rgba(56,40,14,.95);border-color:#fff0a8}
+.st-hotspot.done{background:rgba(20,56,42,.82);border-color:#56d3a0;color:#c9ffe6;box-shadow:none;opacity:.85}
+.st-hotspot::before{content:"◆ ";color:var(--gold)}
+.st-hotspot.done::before{content:"✓ ";color:#6cf0b7}
+
+/* 通用解谜 / 证物 / 画符面板浮层 */
+.st-modal-bg{position:absolute;inset:0;z-index:35;background:rgba(5,7,11,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.st-card{width:min(94vw,660px);max-height:86vh;overflow-y:auto;background:linear-gradient(180deg,#181c26,#10131b);border:1.5px solid rgba(229,188,91,.55);border-radius:14px;padding:22px 24px;color:#eee7da;box-shadow:0 20px 60px rgba(0,0,0,.85)}
+.st-card h3{margin:0 0 8px;color:var(--gold-soft);font-size:19px;font-family:"SimSun","Songti SC",serif;letter-spacing:1px}
+.st-card .sub{font-size:13px;color:#a5b0c0;margin:0 0 14px;line-height:1.6}
+.st-clue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:12px}
+.st-clue-item{background:rgba(255,255,255,.04);border:1px solid rgba(229,188,91,.24);border-radius:10px;padding:11px 13px}
+.st-clue-item b{display:block;color:var(--gold-soft);font-size:14px;margin-bottom:4px}
+.st-clue-item small{display:block;color:#8c98aa;font-size:11px;margin-bottom:6px}
+.st-clue-item p{margin:0;font-size:12.5px;line-height:1.65;color:#dad3c6}
+
+/* 交互式 Canvas 画符台 */
+.talisman-board{display:flex;flex-direction:column;align-items:center;gap:12px}
+.talisman-paper{position:relative;width:250px;height:340px;border-radius:8px;background:linear-gradient(180deg,#f5cf58,#e3ac26 60%,#d89c1a);border:3px solid #8a1d11;box-shadow:0 0 36px rgba(235,176,38,.45),inset 0 0 24px rgba(140,28,12,.25);overflow:hidden;touch-action:none}
+.talisman-paper canvas{display:block;width:250px;height:340px;cursor:crosshair}
+.tal-progress{width:250px;height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.tal-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c93323,#ffd859);transition:width .15s}
+
+/* 解谜：门禁键盘 / 终端 / 八卦迷宫 */
+.keypad-display{font-family:monospace;font-size:30px;letter-spacing:14px;text-align:center;background:#080c12;border:1px solid #3c546e;color:#6ef0c8;padding:12px;border-radius:8px;margin:10px 0 14px}
+.keypad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:0 auto}
+.keypad-grid button{padding:12px;font-size:18px;font-weight:700;border-radius:8px;border:1px solid rgba(229,188,91,.35);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.keypad-grid button:hover{background:rgba(229,188,91,.24)}
+.term-box{background:#060a0e;border:1px solid #2b4a46;border-radius:8px;padding:12px 14px;font-family:"Consolas","Courier New",monospace;font-size:13px;line-height:1.7;color:#7cf2c7;margin:10px 0 14px;max-height:210px;overflow-y:auto}
+.term-box .err{color:#ff7272}
+.term-box .gold{color:#ffd86b}
+
+/* 实时道法斗法战场 */
+.boss-arena{position:absolute;inset:0;overflow:hidden;background:#090609;transition:background 1.2s}
+.boss-arena.soft{background:radial-gradient(circle at 50% 42%,#352312,#170f10 68%,#09070a)}
+.boss-arena.dawn{background:radial-gradient(circle at 50% 32%,#ffefc0,#e7b25a 46%,#5f412e 100%)}
+.boss-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:contrast(1.14) saturate(.62);transition:filter 1s,opacity 1s}
+.boss-arena.soft .boss-bg{opacity:.44;filter:sepia(.34) brightness(.95) saturate(.92)}
+.boss-hud{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:20;width:min(94vw,780px);background:rgba(13,11,15,.88);border:1px solid rgba(229,188,91,.5);border-radius:12px;padding:11px 16px;backdrop-filter:blur(8px)}
+.boss-hud-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px;flex-wrap:wrap}
 .boss-title{font-size:15px;font-weight:700;color:#ffe49b}
 .boss-title span{font-size:12px;color:#ff9c9c;margin-left:8px;font-weight:400}
 .player-stats{font-size:12px;color:#d6e9ff;display:flex;gap:12px;align-items:center}
-.bar-row{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:12px}
-.bar-row label{width:78px;color:#e5d8bc;flex-shrink:0}
-.bar-track{flex:1;height:11px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
-.bar-fill{height:100%;transition:width .28s ease}
+.bar-row{display:flex;align-items:center;gap:10px;margin:4px 0;font-size:12px}
+.bar-row label{width:76px;color:#e5d8bc;flex-shrink:0}
+.bar-track{flex:1;height:10px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;transition:width .25s ease}
 .bar-fill.hp{background:linear-gradient(90deg,#8d1122,#e83c4c)}
 .bar-fill.redeem{background:linear-gradient(90deg,#d89614,#ffe26a,#6ff5b0)}
 .bar-fill.yang{background:linear-gradient(90deg,#1a8f9a,#56e0d4)}
+.bar-fill.mp{background:linear-gradient(90deg,#4c6ef5,#96c5ff)}
 .bar-val{width:46px;text-align:right;font-variant-numeric:tabular-nums;color:#fff}
 
-.boss-entity{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:12;width:min(44vw,220px);text-align:center;cursor:crosshair;transition:left .65s cubic-bezier(.2,.8,.3,1),top .65s cubic-bezier(.2,.8,.3,1),transform .18s}
-.boss-entity img{width:100%;height:220px;object-fit:cover;border-radius:16px;border:2px solid rgba(220,48,48,.75);box-shadow:0 0 36px rgba(170,15,28,.75);transition:filter .5s,border-color .5s,box-shadow .5s}
+.boss-entity{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:12;width:min(42vw,210px);text-align:center;cursor:crosshair;transition:left .6s cubic-bezier(.2,.8,.3,1),top .6s cubic-bezier(.2,.8,.3,1)}
+.boss-entity img{width:100%;height:210px;object-fit:cover;border-radius:16px;border:2px solid rgba(220,48,48,.75);box-shadow:0 0 36px rgba(170,15,28,.75);transition:filter .5s,border-color .5s,box-shadow .5s}
 .boss-entity.stunned img{border-color:#ffd754;box-shadow:0 0 36px rgba(255,215,84,.9);filter:sepia(.5) brightness(1.15)}
-.boss-entity.charging img{border-color:#ff2a2a;box-shadow:0 0 55px rgba(255,30,30,1);transform:scale(1.12)}
+.boss-entity.charging img{border-color:#ff2a2a;box-shadow:0 0 55px rgba(255,30,30,1);transform:scale(1.1)}
 .boss-entity.soft img{border-color:#7bf5bc;box-shadow:0 0 42px rgba(255,215,120,.85);filter:brightness(1.06) saturate(1.05)}
-.boss-entity.hit{animation:bossHit .24s linear}
+.boss-entity.hit{animation:bossHit .22s linear}
 @keyframes bossHit{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-56%,-48%) rotate(-4deg)}75%{transform:translate(-44%,-52%) rotate(4deg)}}
-.boss-tag{margin-top:8px;display:inline-block;background:rgba(0,0,0,.78);color:#ffdf88;border:1px solid rgba(255,210,92,.5);border-radius:99px;padding:3px 12px;font-size:12px}
-.boss-speech{position:absolute;left:50%;bottom:158px;transform:translateX(-50%);z-index:18;width:min(90vw,640px);background:rgba(12,8,8,.84);border:1px solid rgba(255,215,115,.42);border-radius:10px;padding:10px 16px;text-align:center;font-size:15px;line-height:1.65;color:#fff3d6}
+.boss-tag{margin-top:7px;display:inline-block;background:rgba(0,0,0,.8);color:#ffdf88;border:1px solid rgba(255,210,92,.48);border-radius:99px;padding:3px 11px;font-size:12px}
+.boss-speech{position:absolute;left:50%;bottom:138px;transform:translateX(-50%);z-index:18;width:min(92vw,680px);background:rgba(12,10,14,.86);border:1px solid rgba(229,188,91,.42);border-radius:10px;padding:9px 15px;text-align:center;font-size:14.5px;line-height:1.6;color:#fff3d6}
 
-/* 可点击斩断的诅咒弹幕 */
-.curse-orb{position:absolute;z-index:15;padding:7px 13px;border-radius:99px;background:rgba(148,12,24,.92);border:1px solid #ff7c7c;color:#fff;font-size:13px;font-weight:700;cursor:crosshair;box-shadow:0 0 18px rgba(255,48,48,.75);white-space:nowrap;animation:orbFloat 1.2s infinite alternate}
-.curse-orb:hover{transform:scale(1.1);border-color:#ffe470}
-@keyframes orbFloat{from{margin-top:-4px}to{margin-top:4px}}
+/* 阶段二可击碎的执念锁链核心 */
+.chain-core{position:absolute;z-index:16;padding:8px 14px;border-radius:10px;background:rgba(48,14,22,.92);border:2px solid #ff9b54;color:#ffe6c2;font-size:13px;font-weight:700;cursor:crosshair;box-shadow:0 0 22px rgba(255,112,48,.75);animation:pulseCore 1s infinite alternate}
+@keyframes pulseCore{from{transform:scale(.96)}to{transform:scale(1.05)}}
 
-/* 感化三连开解弹窗（Boss 战内） */
-.redeem-overlay{position:absolute;inset:0;z-index:30;background:rgba(18,12,6,.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px}
-.redeem-card{width:min(94vw,540px);background:linear-gradient(180deg,#2b1c0a,#1a1106);border:2px solid #ecc154;border-radius:14px;padding:22px 20px;color:#fff4d8;box-shadow:0 0 42px rgba(255,204,77,.4)}
-.redeem-card h3{margin:0 0 8px;color:#ffd86b;font-size:19px}
-.redeem-card .ghost-cry{background:rgba(255,255,255,.07);border-left:3px solid #f0c050;padding:10px 12px;border-radius:6px;margin:12px 0 16px;font-size:14px;line-height:1.7;color:#ffe9c2}
-.redeem-choices{display:flex;flex-direction:column;gap:10px}
-.redeem-choices button{text-align:left;padding:12px 14px;border-radius:10px;border:1px solid #d9a73a;background:rgba(255,214,92,.12);color:#fff6d6;font-size:14px;line-height:1.5;cursor:pointer;transition:.15s}
-.redeem-choices button:hover{background:rgba(255,214,92,.28);transform:translateX(4px);border-color:#ffe78f}
+.curse-orb{position:absolute;z-index:15;padding:6px 12px;border-radius:99px;background:rgba(148,12,24,.92);border:1px solid #ff7c7c;color:#fff;font-size:12.5px;font-weight:700;cursor:crosshair;box-shadow:0 0 18px rgba(255,48,48,.72);white-space:nowrap}
+.curse-orb:hover{transform:scale(1.08);border-color:#ffe470}
 
-/* 道士感化真结局 & 阳气净化模式 */
-.end.tao-good{background:radial-gradient(circle at 50% 12%,#fff6da,#f6dfb0 48%,#e9c98d 100%)!important;color:#3d2508!important}
-.end.tao-good h1{color:#8f4d00!important;text-shadow:0 2px 18px rgba(255,212,92,.65)}
+.vr-tao-bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:19;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(96vw,790px)}
+.tao-skill{position:relative;border:1px solid #c99a36;background:linear-gradient(180deg,#281c08,#140e04);color:#ffe9a6;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:12.5px;font-weight:700;min-width:132px;text-align:left;transition:.14s;user-select:none}
+.tao-skill:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 16px rgba(255,205,74,.45);border-color:#ffe17a}
+.tao-skill:disabled{opacity:.42;cursor:not-allowed}
+.tao-skill b{display:block;font-size:13.5px}
+.tao-skill small{display:block;font-size:11px;color:#d6bc7c;font-weight:400;margin-top:2px}
+.tao-skill .key{position:absolute;right:7px;top:5px;font-size:10.5px;background:rgba(255,219,102,.18);padding:1px 5px;border-radius:4px;color:#ffd86b}
+.tao-skill.glow-mercy{background:linear-gradient(180deg,#12472e,#082819);border-color:#69f0ae;color:#d8ffe9;box-shadow:0 0 22px rgba(105,240,174,.65);animation:mercyPulse 1s infinite alternate}
+@keyframes mercyPulse{from{box-shadow:0 0 10px rgba(105,240,174,.45)}to{box-shadow:0 0 26px rgba(105,240,174,.95)}}
+.shield-ring{position:fixed;inset:0;z-index:24;pointer-events:none;border:6px solid rgba(255,220,104,.85);box-shadow:inset 0 0 60px rgba(255,204,77,.55);animation:fadeOut .9s forwards}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+
+/* 法术飞符/剑气/雷击/伤害数字特效 */
+.fly-talisman{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg) scale(.4);z-index:260;width:68px;height:136px;background:linear-gradient(180deg,#f9d648,#eab21d);border:2px solid #962210;box-shadow:0 0 28px rgba(255,204,64,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a8150d;font-family:"SimSun","KaiTi",serif;font-weight:900;font-size:19px;line-height:1.15;pointer-events:none;animation:talSlap .9s cubic-bezier(.15,.85,.25,1) forwards}
+.fly-talisman::before{content:"敕令";font-size:11px;border:1px solid #a8150d;padding:1px 4px;margin-bottom:3px}
+@keyframes talSlap{0%{opacity:0;transform:translate(-50%,32vh) rotate(-24deg) scale(1.6)}24%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.05)}75%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}100%{opacity:0;transform:translate(-50%,-56%) rotate(4deg) scale(.85)}}
+.slash-fx{position:fixed;z-index:255;width:230px;height:16px;pointer-events:none;background:linear-gradient(90deg,transparent,#fff4b8 35%,#ffbe2e 65%,transparent);border-radius:99px;box-shadow:0 0 22px #ffcf4d,0 0 44px #ff9100;animation:slashCut .35s ease-out forwards}
+@keyframes slashCut{0%{opacity:0;transform:translate(-50%,-50%) rotate(-32deg) scaleX(.15)}30%{opacity:1;transform:translate(-50%,-50%) rotate(-32deg) scaleX(1.2)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-32deg) scaleX(1.45) translateY(-14px)}}
+.thunder-fx{position:fixed;inset:0;z-index:258;pointer-events:none;background:radial-gradient(circle at 50% 36%,rgba(255,250,210,.95),rgba(130,196,255,.5) 45%,transparent 82%);animation:thunderPop .55s ease-out forwards}
+@keyframes thunderPop{0%{opacity:1}20%{opacity:.25}36%{opacity:.9}100%{opacity:0}}
+.dmg-pop{position:fixed;z-index:265;pointer-events:none;font-weight:900;font-size:22px;text-shadow:0 2px 10px rgba(0,0,0,.9);white-space:nowrap;animation:dmgRise 1s ease-out forwards}
+.dmg-pop.atk{color:#ffda47}.dmg-pop.mercy{color:#7effc3}.dmg-pop.hurt{color:#ff5a5a}
+@keyframes dmgRise{0%{opacity:0;transform:translate(-50%,0) scale(.75)}18%{opacity:1;transform:translate(-50%,-18px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-64px) scale(.95)}}
+
+/* 结局与净化后招聘站样式 */
+.end.tao-good{background:radial-gradient(circle at 50% 12%,#fff7de,#f5dfae 48%,#e6c586 100%)!important;color:#3d2508!important}
+.end.tao-good h1{color:#8f4d00!important}
 .end.tao-good .sub{color:#8f5e1a!important}
-.end.tao-good .contract{background:#fffdf6!important;color:#35210a!important;border:2px solid #c9922c!important;box-shadow:0 12px 36px rgba(145,92,16,.22)!important}
+.end.tao-good .contract{background:#fffdf6!important;color:#35210a!important;border:2px solid #c9922c!important}
 .end.tao-good .contract h2{color:#9a1f16!important;border-bottom:1px dashed #d6ad5c;padding-bottom:8px}
-.end.tao-good .seal{color:#b81d13!important;border-color:#b81d13!important;background:rgba(255,244,210,.78)}
-.end.tao-good .end-photos figure img{filter:sepia(.12) brightness(1.06) saturate(1.08)!important;border:2px solid #d9a73a}
+.end.tao-good .seal{color:#b81d13!important;border-color:#b81d13!important;background:rgba(255,244,210,.8)}
+.end.tao-good .end-photos figure img{filter:sepia(.1) brightness(1.06) saturate(1.08)!important;border:2px solid #d9a73a}
 .end.tao-good .end-photos figcaption{color:#5e390b!important}
 .end.tao-good .typer{color:#8c3c00!important}
-.end.tao-good .end-series{background:rgba(255,250,235,.85)!important;border-color:#d8ae58!important;color:#4d2f0a!important}
-.end.tao-good .end-foot{color:#7a4e15!important}
-
+.end.tao-good .end-series{background:rgba(255,250,235,.88)!important;border-color:#d8ae58!important;color:#4d2f0a!important}
 body.purified .topnav{background:linear-gradient(90deg,#165c5c,#1f7a6e)!important}
 body.purified .debunk{background:#fff9e6!important;border-color:#ebd286!important;color:#6c4305!important}
 body.purified .job-hero.purified-hero{background:linear-gradient(135deg,#1d6d63,#2c8c72 60%,#b98a28)!important}
+
+/* 网页偷窥反杀 */
+#lurker.on{pointer-events:auto!important;cursor:crosshair}
+
+@media(max-width:700px){
+  .st-dialog{padding:14px 15px 14px;min-height:112px}
+  .st-text{font-size:14px;line-height:1.7}
+  .tao-skill{min-width:104px;padding:7px 8px}
+  .st-portrait img{width:132px;height:132px}
+}

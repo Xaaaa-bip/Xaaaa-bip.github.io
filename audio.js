@@ -139,7 +139,83 @@ const SFX = (() => {
       tone(f * 2, n + i * .13, .75, .07, 'triangle');
     });
   }
-  function stopAll() { droneOff(true); heartStop(); whispers(false); clearTimeout(melodyTimer); try { speechSynthesis.cancel(); } catch (_) { } }
-  return { init, ding, knock, step, droneOn, droneOff, heartbeat, heartStop, whisper, whispers, musicBox, staticBurst, scream, speak, sword, talisman, thunder, bell, purify, stopAll };
+  let rainNode = null, rainGain = null;
+  function rainOn(vol = .055) {
+    if (!ready() || rainNode) return;
+    const s = ctx.createBufferSource(); s.buffer = noise(4); s.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = .65;
+    const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t()); g.gain.linearRampToValueAtTime(vol, t() + 1.4);
+    s.connect(f); f.connect(g); g.connect(master); s.start(); rainNode = s; rainGain = g;
+  }
+  function rainOff() {
+    if (!rainNode) return;
+    try { rainGain.gain.linearRampToValueAtTime(.0001, t() + .8); const r = rainNode; setTimeout(() => { try { r.stop(); } catch (_) { } }, 900); } catch (_) { }
+    rainNode = null; rainGain = null;
+  }
+  function shield() {
+    if (!ready()) return; const n = t();
+    tone(330, n, .45, .24, 'triangle', 660);
+    tone(990, n + .05, .5, .14, 'sine', 1320);
+  }
+  function pageTurn() { if (ready()) hit(t(), .08, .12, 2600, 'bandpass'); }
+  function pannedNode(pan = 0) {
+    if (ctx.createStereoPanner) {
+      const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan));
+      p.connect(master); return p;
+    }
+    return master;
+  }
+  function scareSting() {
+    if (!ready()) return; const n = t();
+    [293.66, 311.13, 622.25, 1174.66].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = i % 2 ? 'sawtooth' : 'square';
+      o.frequency.setValueAtTime(f, n); o.frequency.exponentialRampToValueAtTime(f * (i % 2 ? 1.18 : .72), n + .85);
+      g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.22, n + .018); g.gain.exponentialRampToValueAtTime(.0001, n + 1.05);
+      o.connect(g); g.connect(master); o.start(n); o.stop(n + 1.1);
+    });
+    tone(42, n, .9, .75, 'sine', 24);
+    hit(n, .25, .45, 3200, 'bandpass');
+  }
+  function ghostGroan(pan = 0, vol = .28) {
+    if (!ready()) return; const n = t(), dest = pannedNode(pan);
+    const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(165 + Math.random() * 45, n);
+    o.frequency.exponentialRampToValueAtTime(92, n + 1.35);
+    f.type = 'bandpass'; f.frequency.value = 540; f.Q.value = 3.2;
+    g.gain.setValueAtTime(.0001, n); g.gain.linearRampToValueAtTime(vol, n + .3); g.gain.exponentialRampToValueAtTime(.0001, n + 1.45);
+    o.connect(f); f.connect(g); g.connect(dest); o.start(n); o.stop(n + 1.5);
+  }
+  function flickerBuzz() {
+    if (!ready()) return; const n = t();
+    tone(100, n, .22, .11, 'sawtooth', 96);
+    hit(n, .06, .16, 4800, 'highpass');
+  }
+  function footstep(sprint = false) {
+    if (!ready()) return; const n = t();
+    hit(n, .055, sprint ? .19 : .11, sprint ? 320 : 240, 'lowpass');
+    tone(sprint ? 84 : 68, n, .07, sprint ? .12 : .07, 'sine', 38);
+  }
+  function ghostStep(pan = 0, vol = .24) {
+    if (!ready()) return; const n = t(), dest = pannedNode(pan);
+    const s = ctx.createBufferSource(); s.buffer = noise(.16);
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 420;
+    const g = ctx.createGain(); g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(vol, n + .015); g.gain.exponentialRampToValueAtTime(.0001, n + .15);
+    s.connect(f); f.connect(g); g.connect(dest); s.start(n);
+  }
+  function hitFlesh() {
+    if (!ready()) return; const n = t();
+    hit(n, .16, .42, 1600, 'bandpass');
+    tone(210, n, .18, .35, 'sawtooth', 68);
+    tone(940, n + .03, .22, .16, 'triangle', 320);
+  }
+  function nailPull() {
+    if (!ready()) return; const n = t();
+    tone(620, n, .65, .28, 'sawtooth', 1420);
+    tone(52, n + .25, .9, .62, 'sine', 26);
+    hit(n + .2, .35, .42, 2200, 'bandpass');
+  }
+  function stopAll() { droneOff(true); heartStop(); whispers(false); rainOff(); clearTimeout(melodyTimer); try { speechSynthesis.cancel(); } catch (_) { } }
+  return { init, ding, knock, step, droneOn, droneOff, heartbeat, heartStop, whisper, whispers, musicBox, staticBurst, scream, speak, sword, talisman, thunder, bell, purify, rainOn, rainOff, shield, pageTurn, scareSting, ghostGroan, flickerBuzz, footstep, ghostStep, hitFlesh, nailPull, stopAll };
 })();
 if (window.speechSynthesis) speechSynthesis.getVoices();

@@ -1,0 +1,106 @@
+/* 第一人称 3D 恐怖道士探索与战斗 HUD 样式 */
+#fpsRoot{position:fixed;inset:0;z-index:220;display:none;background:#000;color:#efe8dc;font-family:"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;user-select:none}
+#fpsRoot.open{display:block}
+#fpsCanvasWrap{position:absolute;inset:0;width:100%;height:100%}
+#fpsCanvasWrap canvas{display:block;width:100%;height:100%}
+
+/* VHS 恐怖颗粒 + 暗角 + 血雾受伤反馈 */
+.fps-vhs{position:absolute;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.16) 1px,transparent 1px,transparent 3px);opacity:.48}
+.fps-vig{position:absolute;inset:0;pointer-events:none;z-index:6;background:radial-gradient(circle at 50% 50%,transparent 36%,rgba(0,0,0,.78) 88%,rgba(0,0,0,.96) 100%);transition:box-shadow .25s}
+.fps-blood{position:absolute;inset:0;pointer-events:none;z-index:7;opacity:0;background:radial-gradient(circle at 50% 50%,transparent 35%,rgba(155,8,14,.55) 78%,rgba(120,0,6,.92) 100%);transition:opacity .18s}
+.fps-blood.pulse{animation:bloodPulse .65s infinite alternate}
+@keyframes bloodPulse{from{opacity:.25}to{opacity:.72}}
+.fps-shield{position:absolute;inset:0;pointer-events:none;z-index:8;opacity:0;border:8px solid rgba(255,214,92,.85);box-shadow:inset 0 0 75px rgba(255,204,74,.55);transition:opacity .15s}
+.fps-shield.on{opacity:1}
+
+/* 全屏贴脸惊吓层 */
+.fps-jump{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#000;pointer-events:none}
+.fps-jump.on{display:flex;animation:jumpShake .07s infinite}
+.fps-jump img{width:108%;height:108%;object-fit:cover;filter:contrast(1.45) saturate(1.25) brightness(.95)}
+@keyframes jumpShake{0%{transform:translate(-8px,-6px) scale(1.06)}50%{transform:translate(9px,7px) scale(1.1)}100%{transform:translate(-6px,8px) scale(1.04)}}
+.fps-flash{position:absolute;inset:0;z-index:48;pointer-events:none;opacity:0;transition:opacity .25s}
+
+/* 顶部任务指引与时间 + 3D 罗盘 */
+.fps-hud-top{position:absolute;top:14px;left:16px;right:16px;z-index:16;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:14px}
+.fps-obj{background:rgba(8,10,14,.82);border:1px solid rgba(229,188,91,.42);border-left:4px solid #d9a134;border-radius:8px;padding:10px 14px;max-width:440px;backdrop-filter:blur(6px)}
+.fps-obj .act{font-size:11px;color:#e5bc5b;letter-spacing:2px;margin-bottom:3px;font-weight:700}
+.fps-obj .goal{font-size:14px;color:#fff4dc;font-weight:700;line-height:1.45}
+.fps-obj .sub{font-size:12px;color:#9da8b8;margin-top:3px}
+
+/* 右上角茅山罗盘 + 状态 */
+.fps-right-hud{display:flex;align-items:flex-start;gap:12px;pointer-events:auto}
+.fps-compass{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#24190c,#110b05 70%,#3d2911);border:2px solid #c99733;box-shadow:0 0 22px rgba(0,0,0,.85);position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fps-compass.danger{border-color:#ff3535;box-shadow:0 0 24px rgba(255,36,36,.85);animation:compShake .14s infinite}
+@keyframes compShake{0%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}100%{transform:rotate(-2deg)}}
+.fps-compass::before{content:"北";position:absolute;top:3px;font-size:10px;color:#e8c468}
+.fps-needle{width:4px;height:52px;position:relative;transition:transform .08s linear}
+.fps-needle::before{content:"";position:absolute;top:0;left:0;width:0;height:0;border-left:2px solid transparent;border-right:2px solid transparent;border-bottom:26px solid #e62e2e}
+.fps-needle::after{content:"";position:absolute;bottom:0;left:0;width:0;height:0;border-left:2px solid transparent;border-right:2px solid transparent;border-top:26px solid #e6c66b}
+.fps-compass-txt{position:absolute;bottom:-18px;font-size:11px;color:#ffd56b;white-space:nowrap;text-shadow:0 1px 4px #000}
+
+.fps-top-btns{display:flex;flex-direction:column;gap:6px}
+.fps-btn{background:rgba(12,14,20,.85);border:1px solid rgba(229,188,91,.45);color:#f7dfa0;padding:5px 11px;border-radius:6px;font-size:12px;cursor:pointer}
+.fps-btn:hover{background:rgba(52,38,16,.95)}
+
+/* Boss 专属血条与感化条（仅 Boss/追逐时显现） */
+.fps-bossbar{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:17;width:min(54vw,520px);background:rgba(14,8,10,.88);border:1px solid rgba(220,56,56,.62);border-radius:10px;padding:9px 14px;display:none;pointer-events:none;backdrop-filter:blur(6px)}
+.fps-bossbar.show{display:block}
+.fps-bossbar.soft{border-color:#5ef0b5}
+.fps-bossbar .bn{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#ffcf99;margin-bottom:6px}
+.fps-bossbar .row{display:flex;align-items:center;gap:8px;font-size:11px;margin:3px 0}
+.fps-bossbar .row span{width:54px;color:#d6cbb8}
+.fps-bossbar .tr{flex:1;height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.fps-bossbar .fl{height:100%;transition:width .22s}
+.fps-bossbar .fl.hp{background:linear-gradient(90deg,#8f0f1f,#f03e4d)}
+.fps-bossbar .fl.rd{background:linear-gradient(90deg,#d49415,#ffe066,#5ff2b0)}
+
+/* 中心准星与 3D 交互提示 */
+.fps-cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;width:20px;height:20px;pointer-events:none}
+.fps-cross::before,.fps-cross::after{content:"";position:absolute;background:rgba(255,240,196,.78);box-shadow:0 0 6px #000}
+.fps-cross::before{left:9px;top:2px;width:2px;height:16px}
+.fps-cross::after{top:9px;left:2px;height:2px;width:16px}
+.fps-cross.hit::before,.fps-cross.hit::after{background:#ff4242;transform:scale(1.25)}
+.fps-cross.interact::before,.fps-cross.interact::after{background:#7cffc4}
+
+.fps-interact{position:absolute;left:50%;top:57%;transform:translateX(-50%);z-index:16;background:rgba(10,12,18,.9);border:1px solid #e5bc5b;color:#fff4d4;padding:7px 16px;border-radius:99px;font-size:14px;font-weight:700;display:none;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.75)}
+.fps-interact.show{display:block}
+.fps-interact kbd{background:#e5bc5b;color:#241400;padding:1px 7px;border-radius:4px;margin-right:6px;font-family:monospace}
+
+/* 字幕/环境低语区 */
+.fps-sub{position:absolute;left:50%;bottom:108px;transform:translateX(-50%);z-index:18;width:min(88vw,740px);text-align:center;pointer-events:none}
+.fps-sub-inner{display:inline-block;background:rgba(8,10,14,.84);border:1px solid rgba(229,188,91,.34);border-radius:8px;padding:9px 18px;font-size:15px;line-height:1.65;color:#fff4db;text-shadow:0 1px 6px #000;opacity:0;transition:opacity .25s}
+.fps-sub-inner.show{opacity:1}
+.fps-sub-inner.ghost{color:#ffb3b3;border-color:rgba(220,46,46,.55)}
+.fps-sub-inner.mercy{color:#9effd3;border-color:rgba(95,242,176,.55)}
+
+/* 底部生存条 + 五法器快捷栏 */
+.fps-bottom{position:absolute;left:16px;right:16px;bottom:14px;z-index:17;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;pointer-events:none;flex-wrap:wrap}
+.fps-vitals{width:236px;background:rgba(10,12,18,.84);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 12px;backdrop-filter:blur(6px)}
+.fps-vrow{display:flex;align-items:center;gap:8px;font-size:11.5px;margin:4px 0}
+.fps-vrow span{width:54px;color:#d6cbb8}
+.fps-vrow .tr{flex:1;height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.fps-vrow .fl{height:100%;transition:width .15s}
+.fps-vrow .fl.yg{background:linear-gradient(90deg,#1a8f9a,#56e0d4)}
+.fps-vrow .fl.mp{background:linear-gradient(90deg,#4869f0,#8ec0ff)}
+.fps-vrow .fl.st{background:linear-gradient(90deg,#c99422,#ffe07d)}
+
+.fps-skills{display:flex;gap:7px;pointer-events:auto;flex-wrap:wrap}
+.fps-sk{position:relative;background:rgba(18,14,10,.88);border:1px solid rgba(217,168,58,.5);color:#ffe9ad;border-radius:8px;padding:7px 11px;min-width:96px;text-align:left;cursor:pointer;font-size:12px}
+.fps-sk:hover{border-color:#fff0a8;background:rgba(52,38,14,.92)}
+.fps-sk.cd{opacity:.42}
+.fps-sk.glow{border-color:#68f2b2;background:rgba(16,66,44,.92);box-shadow:0 0 18px rgba(104,242,178,.7);animation:mercyPulse 1s infinite alternate}
+.fps-sk kbd{position:absolute;right:6px;top:5px;font-size:10px;background:rgba(255,218,102,.2);padding:1px 5px;border-radius:3px;color:#ffd86b}
+.fps-sk b{display:block;font-size:12.5px}
+.fps-sk small{display:block;font-size:10.5px;color:#cbb98f;margin-top:1px}
+
+/* 锁定鼠标/暂停/操作说明浮层 */
+.fps-overlay{position:absolute;inset:0;z-index:35;background:rgba(5,6,10,.84);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:18px}
+.fps-panel{width:min(94vw,680px);max-height:88vh;overflow-y:auto;background:linear-gradient(180deg,#151720,#0d0f15);border:1.5px solid rgba(229,188,91,.55);border-radius:14px;padding:24px 26px;color:#efe7d8;box-shadow:0 22px 64px rgba(0,0,0,.9)}
+.fps-panel h2{margin:0 0 8px;color:#ffe49b;font-family:"SimSun","Songti SC",serif;font-size:28px;letter-spacing:3px}
+.fps-panel h3{margin:0 0 8px;color:#ffe49b;font-family:"SimSun","Songti SC",serif;font-size:20px}
+.fps-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:14px 0 18px;font-size:12.5px}
+.fps-keys div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:7px 10px;border-radius:7px}
+.fps-keys kbd{background:#d8a436;color:#1d1100;padding:1px 6px;border-radius:4px;font-weight:700;margin-right:6px}
+
+/* 平面罗盘小地图（Tab 手记内） */
+.fps-minimap{display:block;margin:10px auto;border:1px solid rgba(229,188,91,.45);border-radius:8px;background:#080b10}
